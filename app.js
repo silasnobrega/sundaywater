@@ -395,7 +395,12 @@
     });
     $('panelTown').textContent = t[0];
     var panelBook = $('panelBook');
-    if (panelBook) panelBook.href = 'book.html#town=' + encodeURIComponent(t[0]);
+    if (panelBook) panelBook.href = '/book#town=' + encodeURIComponent(t[0]);
+    var panelReport = $('panelReport');
+    if (panelReport) {
+      panelReport.href = '/water/' + t[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      $('panelReportTown').textContent = t[0];
+    }
     paintMeter(t[0]);
 
     $('mapZoom').style.transform = 'translate(' + v.tx.toFixed(1) + 'px,' + v.ty.toFixed(1) + 'px) scale(' + v.z + ')';
@@ -440,7 +445,7 @@
     var field = $('heroAddr');
     field.value = (field.value || '').trim();
     // Hash instead of ?address= so the value survives the clean-URL redirect on Vercel.
-    window.location.href = 'start.html' + (field.value ? '#address=' + encodeURIComponent(field.value) : '');
+    window.location.href = '/start' + (field.value ? '#address=' + encodeURIComponent(field.value) : '');
   });
   render();
   }
@@ -572,7 +577,7 @@
   if ($('heroAddr') && $('heroAddrList')) {
     attachAddressSuggest($('heroAddr'), $('heroAddrList'), function (item) {
       $('heroAddr').value = item.line;
-      window.location.href = 'start.html#address=' + encodeURIComponent(item.line);
+      window.location.href = '/start#address=' + encodeURIComponent(item.line);
     });
   }
 

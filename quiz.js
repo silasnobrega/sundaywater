@@ -12,7 +12,7 @@
     mapUrl: 'quiz_map.json?v=3',
     phone: '475-241-4486',
     phoneHref: 'tel:+14752414486',
-    bookUrl: 'book.html',
+    bookUrl: '/book',
     storageKey: 'sunday_quiz_v2',
     leadsKey: 'sunday_quiz_leads'
   };
@@ -628,7 +628,7 @@
     root.innerHTML =
       '<div class="sq-bar">' +
       '<button type="button" class="sq-bar-back" id="sqBack" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<a class="sq-bar-mark" href="index.html" aria-label="Sunday Water Co."><img src="assets/sunday-wordmark.png?v=2" alt="" width="97" height="44"></a>' +
+      '<a class="sq-bar-mark" href="/" aria-label="Sunday Water Co."><img src="assets/opt/sunday-wordmark.png?v=3" alt="" width="97" height="44"></a>' +
       '<div class="sq-bar-prog"><div class="sq-bar-step clear-caps"><span id="sqStep"></span><span id="sqPct"></span></div><div class="sq-bar-track"><div class="sq-bar-fill" id="sqFill"></div></div></div>' +
       '<a class="sq-bar-call clear-caps" href="' + CONFIG.phoneHref + '">Call</a>' +
       '</div>' +
