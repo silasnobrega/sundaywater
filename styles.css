@@ -110,7 +110,10 @@ option { color: var(--navy); background: #FFFFFF; }
   background-color: #2F6B58;
   background-image:
     linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15)),
-    url("assets/Vintage New England Countryside Engraving.png?v=2");
+    url("assets/opt/hero-1920.jpg");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15)),
+    image-set(url("assets/opt/hero-1920.avif") type("image/avif"), url("assets/opt/hero-1920.webp") type("image/webp"), url("assets/opt/hero-1920.jpg") type("image/jpeg"));
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
@@ -136,7 +139,10 @@ option { color: var(--navy); background: #FFFFFF; }
   height: 100%;
   background-image:
     linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15)),
-    url("assets/Vintage New England Countryside Engraving.png?v=2");
+    url("assets/opt/hero-1920.jpg");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .15)),
+    image-set(url("assets/opt/hero-1920.avif") type("image/avif"), url("assets/opt/hero-1920.webp") type("image/webp"), url("assets/opt/hero-1920.jpg") type("image/jpeg"));
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
@@ -158,6 +164,9 @@ option { color: var(--navy); background: #FFFFFF; }
   background-image:
     linear-gradient(180deg, rgba(20, 55, 46, .38), rgba(20, 55, 46, .5)),
     url(assets/cta-landscape.jpg?v=1);
+  background-image:
+    linear-gradient(180deg, rgba(20, 55, 46, .38), rgba(20, 55, 46, .5)),
+    image-set(url("assets/opt/cta-landscape.avif") type("image/avif"), url("assets/opt/cta-landscape.webp") type("image/webp"), url("assets/cta-landscape.jpg?v=1") type("image/jpeg"));
   background-position: center center;
   background-size: cover;
 }
@@ -210,6 +219,16 @@ option { color: var(--navy); background: #FFFFFF; }
   text-shadow: 0 2px 18px rgba(14, 46, 44, .45);
 }
 .sunday-hero h1 span { display: block; }
+.sunday-hero h1 .hero-kicker {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: .14em;
+  line-height: 1.25;
+  color: #F3EDDC;
+}
+@media (max-width: 720px) { .sunday-hero h1 .hero-kicker { font-size: 12px; margin-bottom: 10px; } }
 .sunday-hero .hero-lines {
   margin: 20px 0 22px;
   max-width: 38rem;

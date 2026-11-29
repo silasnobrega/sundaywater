@@ -23,7 +23,10 @@
   background-color: #2F6B58;
   background-image:
     linear-gradient(rgba(0, 0, 0, .18), rgba(0, 0, 0, .18)),
-    url("assets/Vintage New England Countryside Engraving.png?v=2");
+    url("assets/opt/hero-1920.jpg");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .18), rgba(0, 0, 0, .18)),
+    image-set(url("assets/opt/hero-1920.avif") type("image/avif"), url("assets/opt/hero-1920.webp") type("image/webp"), url("assets/opt/hero-1920.jpg") type("image/jpeg"));
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;

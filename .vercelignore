@@ -1,0 +1,11 @@
+# Internal notes and tooling: kept in the repo, not published on the website.
+README.md
+DESIGN.md
+archetypes.md
+scripts
+clear-water-report/INTEGRATION.md
+clear-water-report/demo.html
+clear-water-report/Clear-CT-Water-Quality-2025.xlsx
+assets/drop/README.md
+assets/drop/build_atlas.py
+assets/drop/src

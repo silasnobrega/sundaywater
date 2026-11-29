@@ -1,0 +1,88 @@
+/* Town water report pages (/water/*). Built by scripts/build-seo.mjs.
+   Scoped under .wp; uses the brand variables from styles.css. */
+.wp { padding: 48px 20px 110px; }
+.wp-inner { max-width: 980px; margin: 0 auto; }
+.wp h1 { margin: 10px 0 18px; font-size: clamp(42px, 7vw, 84px); line-height: .9; }
+/* styles.css sizes every h2.clear-display for the homepage (up to 90px, !important); town pages need smaller section heads. */
+.wp h2.clear-display { margin: 0 0 14px; font-size: clamp(28px, 4vw, 44px) !important; line-height: .95 !important; }
+.wp p { line-height: 1.6; }
+.wp a { color: var(--ink); }
+.wp-eyebrow { font-size: 13px; letter-spacing: .14em; color: #2F6B58; font-weight: 700; }
+.wp-lede { font-size: 19px; max-width: 46rem; color: var(--ink-2); margin: 0 0 24px; }
+.wp-muted { color: var(--ink-3); font-size: 14px; }
+
+.wp-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; letter-spacing: .12em; margin-bottom: 22px; color: var(--ink-3); }
+.wp-crumbs a { color: var(--ink-2); text-decoration: none; }
+.wp-crumbs a:hover { text-decoration: underline; }
+
+.wp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin: 0 0 22px; border-top: 1.5px solid var(--ink); }
+.wp-facts > div { padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(14, 46, 44, .2); }
+.wp-facts dt { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.wp-facts dd { margin: 0; font-weight: 600; }
+
+.wp-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 40px; }
+.wp-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: var(--r-btn); background: var(--ink); color: #F3EDDC !important; text-decoration: none; font-size: 16px; border: 1.5px solid var(--ink); }
+.wp-cta-alt { background: #F3EDDC; color: var(--ink) !important; }
+.wp-cta:hover { transform: translateY(-1px); }
+
+.wp-util, .wp-sec, .wp-panel { margin: 0 0 48px; }
+.wp-util { padding-top: 28px; border-top: 2px solid var(--ink); }
+.wp-util-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; justify-content: space-between; }
+.wp-badge { font-size: 12px; letter-spacing: .12em; padding: 6px 10px; border-radius: 999px; background: #A9D4C4; color: var(--ink); font-weight: 700; }
+.wp-badge-old { background: #E4C56A; }
+.wp-notes { margin: 0 0 20px; padding-left: 20px; line-height: 1.55; }
+.wp-notes li { margin-bottom: 6px; }
+
+.wp-tablewrap { overflow-x: auto; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+.wp-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+.wp-table caption { text-align: left; padding: 14px 16px 6px; font-weight: 700; }
+.wp-table th, .wp-table td { text-align: left; vertical-align: top; padding: 12px 16px; border-top: 1px solid rgba(14, 46, 44, .15); }
+.wp-table thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); border-top: 0; }
+.wp-table tbody th { font-weight: 700; }
+.wp-table small { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); margin-top: 2px; line-height: 1.35; }
+.wp-status { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; line-height: 1.3; }
+.wp-status-low { background: #DCEFE6; }
+.wp-status-near { background: #F3E2A6; }
+.wp-status-warn { background: #F4C2B3; }
+.wp-status-above { background: #B6432F; color: #F3EDDC; }
+.wp-nd { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
+.wp-source { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+
+.wp-callout { margin: 0 0 48px; padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 14px; background: #FAF6EA; }
+.wp-callout p { margin: 0; }
+.wp-treat { padding-left: 20px; line-height: 1.6; }
+.wp-treat li { margin-bottom: 8px; }
+
+.wp-panel-dark { background: var(--ink); color: #F3EDDC; border-radius: 14px; padding: 28px 24px; }
+.wp-panel-dark a { color: #F3EDDC; }
+.wp-panel-dark .wp-eyebrow { color: #A9D4C4; }
+.wp-panel-dark .wp-cta { background: #F3EDDC; color: var(--ink) !important; border-color: #F3EDDC; margin-top: 18px; }
+.wp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+.wp-stat { padding: 14px 0 0; border-top: 1px solid rgba(243, 237, 220, .35); }
+.wp-stat strong { display: block; font-size: 24px; font-stretch: 80%; font-weight: 800; }
+.wp-stat span { display: block; font-weight: 600; margin: 4px 0 6px; }
+.wp-stat small { display: block; font-size: 13px; line-height: 1.45; opacity: .85; }
+.wp-stats-light .wp-stat { border-top-color: rgba(14, 46, 44, .25); }
+
+.wp-towns { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 16px; }
+.wp-towns a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; text-decoration: none; font-weight: 600; }
+.wp-towns a:hover { text-decoration: underline; }
+.wp-county { margin: 0 0 34px; padding-top: 18px; border-top: 1.5px solid var(--ink); }
+.wp-key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(14, 46, 44, .5); vertical-align: middle; }
+.wp-key-M { background: #A9D4C4; }
+.wp-key-S { background: #E4C56A; }
+.wp-key-N { background: #E07A62; }
+.wp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; margin: 0 0 34px; }
+.wp-legend .wp-key { margin-left: 6px; }
+.wp-method ul { padding-left: 20px; line-height: 1.55; color: var(--ink-2); }
+
+.wp-foot { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 14px; }
+.wp-foot a { color: #F3EDDC; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.wp-foot span { color: rgba(243, 237, 220, .7); flex-basis: 100%; font-size: 12.5px; }
+
+@media (max-width: 720px) {
+  .wp h2.clear-display { font-size: 28px !important; }
+  .wp { padding: 32px 16px 90px; }
+  .wp-lede { font-size: 17px; }
+  .wp-cta { flex: 1 1 100%; }
+}

@@ -2,9 +2,12 @@
   "name": "sunday-water",
   "private": true,
   "scripts": {
-    "dev": "serve ."
+    "dev": "serve .",
+    "seo": "node scripts/build-seo.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "devDependencies": {
-    "serve": "^14.2.5"
+    "serve": "^14.2.5",
+    "sharp": "^0.34.5"
   }
 }
