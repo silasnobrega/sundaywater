@@ -3,3 +3,6 @@ node_modules/
 
 # animation source sheets (not served)
 assets/drop/src/
+
+# private business documents, never committed
+*.pdf

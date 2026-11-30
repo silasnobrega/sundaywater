@@ -18,9 +18,7 @@
    ],
    "population": 400000,
    "towns": [
-    "Berlin",
     "Bloomfield",
-    "Cromwell",
     "East Granby",
     "East Hartford",
     "Farmington",
@@ -526,7 +524,6 @@
     "Orange",
     "Prospect",
     "Seymour",
-    "Southington",
     "Wallingford",
     "West Haven",
     "Wolcott",
@@ -2451,17 +2448,146 @@
      "highest_result": null
     }
    ]
+  },
+  {
+   "id": "cromwell_fd",
+   "name": "Cromwell Fire District Water Department",
+   "pwsid": "CT0330011",
+   "counties": [
+    "Middlesex"
+   ],
+   "population": 14316,
+   "source_type": "State and EPA drinking water records (PFOS sample 2023-10-24, via TapWaterData)",
+   "data_years": "2023 (PFAS)",
+   "source_url": "https://www.tapwaterdata.com/ct/cromwell",
+   "water_source": "Groundwater wells, with emergency interconnections to the MDC",
+   "disinfectant": null,
+   "fluoridated": null,
+   "hardness_gpg": null,
+   "hardness_range": null,
+   "notes": [
+    "PFOS measured 4.6 ppt on 2023-10-24, above the 4 ppt federal limit for a single sample (compliance is based on averages).",
+    "CT Mirror (Aug 2023): the district's 2023 testing was the first sign of PFAS in its supply."
+   ],
+   "hardness_label": "",
+   "contaminants": [
+    {
+     "key": "pfos",
+     "name": "PFOS",
+     "group": "PFAS (forever chemicals)",
+     "units": "ppt",
+     "level": 4.6,
+     "level_type": "max",
+     "level_label": "Highest result",
+     "range": null,
+     "year": "2023",
+     "limit": 4,
+     "limit_label": "Federal limit (4 ppt; utilities must comply by 2029, EPA proposed moving that to 2031)",
+     "ct_action_level": 10,
+     "pct_of_limit": 115,
+     "pct_of_ct_level": 46,
+     "highest_result": 4.6
+    }
+   ],
+   "towns": [
+    "Cromwell"
+   ]
+  },
+  {
+   "id": "southington_wd",
+   "name": "Southington Water Department",
+   "pwsid": null,
+   "counties": [
+    "Hartford"
+   ],
+   "population": 40000,
+   "source_type": "Southington Water Department PFAS page (sampled 2023-10-25)",
+   "data_years": "2023 (PFAS)",
+   "source_url": "https://southingtonwater.org/pfas-in-drinking-water",
+   "water_source": "Town wells and reservoirs",
+   "disinfectant": null,
+   "fluoridated": null,
+   "hardness_gpg": null,
+   "hardness_range": null,
+   "notes": [
+    "Highest detected PFOA 8 ppt and PFOS 5 ppt on 2023-10-25, both above the 4 ppt federal limit for a single sample and below Connecticut's action levels (16 and 10 ppt)."
+   ],
+   "hardness_label": "",
+   "contaminants": [
+    {
+     "key": "pfoa",
+     "name": "PFOA",
+     "group": "PFAS (forever chemicals)",
+     "units": "ppt",
+     "level": 8,
+     "level_type": "max",
+     "level_label": "Highest result",
+     "range": null,
+     "year": "2023",
+     "limit": 4,
+     "limit_label": "Federal limit (4 ppt; utilities must comply by 2029, EPA proposed moving that to 2031)",
+     "ct_action_level": 16,
+     "pct_of_limit": 200,
+     "pct_of_ct_level": 50,
+     "highest_result": 8
+    },
+    {
+     "key": "pfos",
+     "name": "PFOS",
+     "group": "PFAS (forever chemicals)",
+     "units": "ppt",
+     "level": 5,
+     "level_type": "max",
+     "level_label": "Highest result",
+     "range": null,
+     "year": "2023",
+     "limit": 4,
+     "limit_label": "Federal limit (4 ppt; utilities must comply by 2029, EPA proposed moving that to 2031)",
+     "ct_action_level": 10,
+     "pct_of_limit": 125,
+     "pct_of_ct_level": 50,
+     "highest_result": 5
+    }
+   ],
+   "towns": [
+    "Southington"
+   ]
+  },
+  {
+   "id": "berlin_wcc",
+   "name": "Berlin Water Control Commission",
+   "pwsid": null,
+   "counties": [
+    "Hartford"
+   ],
+   "population": 12000,
+   "source_type": "Town supplier listing; no test figures loaded yet",
+   "data_years": "",
+   "source_url": "https://www.berlinct.gov/",
+   "water_source": "Town wells. Parts of Berlin are served by the Kensington and Worthington fire districts instead.",
+   "disinfectant": null,
+   "fluoridated": null,
+   "hardness_gpg": null,
+   "hardness_range": null,
+   "notes": [
+    "Berlin is split between suppliers; confirm the street's supplier before quoting numbers."
+   ],
+   "hardness_label": "",
+   "contaminants": [],
+   "towns": [
+    "Berlin"
+   ]
   }
  ],
  "town_to_utilities": {
   "Berlin": [
-   "mdc"
+   "berlin_wcc"
   ],
   "Bloomfield": [
    "mdc"
   ],
   "Cromwell": [
-   "mdc"
+   "cromwell_fd"
   ],
   "East Granby": [
    "mdc",
@@ -2583,7 +2709,7 @@
    "rwa"
   ],
   "Southington": [
-   "rwa"
+   "southington_wd"
   ],
   "Wallingford": [
    "rwa"

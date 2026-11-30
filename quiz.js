@@ -431,6 +431,24 @@
   }
 
   /* ---------------- Lead handoff ---------------- */
+  // Every answered question as "• Question → answer", for the team's lead row.
+  function answerLines() {
+    var out = [];
+    steps().forEach(function (s) {
+      if (!s.key || ['single', 'multi', 'town'].indexOf(s.kind) === -1) return; // open answers go in as "In their words"
+      var v = state.a[s.key];
+      if (v == null || v === '' || (v.length === 0)) return;
+      var text = function (val) {
+        var o = (s.opts || []).filter(function (x) { return x.v === val; })[0];
+        return o ? o.t : val;
+      };
+      var ans = Array.isArray(v) ? v.map(text).join('; ') : text(v);
+      var q = s.kind === 'town' ? 'Town' : String(s.q || s.id || '').replace(/[*]/g, '').replace(/\{name\}/g, state.a.name || '').replace(/\{town\}/g, state.a.town || '').replace(/\s+/g, ' ').trim();
+      out.push('• ' + q + ' → ' + ans);
+    });
+    return out;
+  }
+
   function submitLead() {
     var r = recommend();
     var lead = {
@@ -450,6 +468,23 @@
       list.push(lead);
       localStorage.setItem(CONFIG.leadsKey, JSON.stringify(list.slice(-50)));
     } catch (e) {}
+    // Send it to the team (leads.js: Google Form -> "Website Leads" sheet + email alert).
+    if (window.SundayLeads) {
+      try {
+        var plan = r.plan || {};
+        var lines = [
+          'Finished the water check',
+          'Type: ' + ((MAP.archetypes[state.arch] || {}).name || state.arch || 'unsorted'),
+          'Recommended: ' + (plan.name || lead.recommended || 'test first') + (plan.interest ? ' (' + plan.interest + ')' : ''),
+          lead.tags.length ? 'Tags: ' + lead.tags.join(', ') : ''
+        ];
+        Object.keys(lead.in_their_words).forEach(function (k) { lines.push('In their words: "' + lead.in_their_words[k] + '"'); });
+        window.SundayLeads.send('Water check quiz', {
+          name: lead.name, phone: lead.phone, email: lead.email, street: lead.street, town: lead.town,
+          lines: lines.concat(answerLines())
+        });
+      } catch (e) {}
+    }
     if (CONFIG.leadEndpoint) {
       try {
         fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(function () {});

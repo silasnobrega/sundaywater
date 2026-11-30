@@ -15,7 +15,8 @@
   <link rel="stylesheet" href="quiz.css?v=12">
   <script src="clear-water-report/data/ct-water-quality.js" defer></script>
   <script src="data/ct-towns-map.js" defer></script>
-  <script src="app.js?v=35" defer></script>
+  <script src="leads.js?v=1" defer></script>
+  <script src="app.js?v=36" defer></script>
   <script src="drop.js?v=2" defer></script>
 </head>
 <body>
@@ -305,7 +306,7 @@
         </ol>
       </div>
       <div class="clear-sticker clear-formcard" style="flex: 1 1 460px; min-width: 0; background: #F3EDDC; border-radius: 28px; padding: 32px; box-shadow: var(--shadow)">
-        <!-- TODO: connect to your CRM / email (see README). Right now submit only shows the confirmation. -->
+        <!-- Submit sends the lead through leads.js (Google Form -> "Website Leads" sheet + email alert), then shows the confirmation. -->
         <form id="bookForm" style="display: flex; flex-direction: column; gap: 18px">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
             <div><label for="fName" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Full name</label><input id="fName" name="name" class="clear-field" type="text" autocomplete="name" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>
@@ -434,8 +435,8 @@
         <div style="flex: 0 1 280px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: rgba(243,237,220,.9)">
           <div class="clear-caps" style="color: #F3EDDC; font-size: 13px">Contact</div>
           <a href="tel:+14752414486" class="clear-navlink" style="text-decoration: none; color: inherit">475-241-4486</a>
-          <span>[Email]</span>
-          <span>CT Home Improvement Contractor HIC.[0000000]</span>
+          <!-- Add the email back once the sundaywaterct.com inboxes exist: <a href="mailto:hello@sundaywaterct.com" class="clear-navlink" style="text-decoration: none; color: inherit">hello@sundaywaterct.com</a> -->
+          <!-- Add the HIC line back the day the registration is issued (CT wants it on advertising): <span>CT Home Improvement Contractor HIC.0XXXXXX</span> -->
         </div>
       </div>
       <div style="margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(243,237,220,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: rgba(243,237,220,.7)">

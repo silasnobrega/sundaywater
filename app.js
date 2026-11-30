@@ -176,8 +176,20 @@
     var slot = slotButtons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
     data.append('preferred_time', slot ? slot.textContent : '');
 
-    // TODO: send `data` to your form backend / CRM here, e.g.
-    // fetch('https://formspree.io/f/XXXXXXX', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    // Send the lead (leads.js: Google Form -> "Website Leads" sheet + email alert).
+    if (window.SundayLeads) {
+      var known = { name: 1, phone: 1, email: 1, street: 1, town: 1, interests: 1, preferred_time: 1 };
+      var extra = [];
+      data.forEach(function (v, k) { if (!known[k] && v) extra.push(k.replace(/_/g, ' ') + ': ' + v); });
+      var handoff = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      if (handoff.get('plan')) extra.push('Water check plan: ' + handoff.get('plan'));
+      if (handoff.get('archetype')) extra.push('Water check type: ' + handoff.get('archetype'));
+      window.SundayLeads.send('Booking form (' + (document.body.getAttribute('data-page') || location.pathname.replace(/^\/|\.html$/g, '') || 'home') + ')', {
+        name: data.get('name'), phone: data.get('phone'), email: data.get('email'),
+        street: data.get('street'), town: data.get('town'),
+        lines: ['Wants: in-home water test', 'Curious about: ' + (data.get('interests') || 'not picked'), 'Best time: ' + (data.get('preferred_time') || 'not picked')].concat(extra)
+      });
+    }
 
     $('bookedSummary').textContent = 'Water test in ' + (data.get('town') || 'your town') +
       (slot ? ', ' + slot.textContent.toLowerCase() : '') + ". We'll text you to confirm.";
