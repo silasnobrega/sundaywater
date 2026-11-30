@@ -9,9 +9,9 @@
   var CONFIG = {
     // Where to POST the finished lead as JSON. Leave empty to only keep it in localStorage.
     leadEndpoint: window.SUNDAY_LEAD_ENDPOINT || '',
-    mapUrl: 'quiz_map.json?v=3',
-    phone: '475-241-4486',
-    phoneHref: 'tel:+14752414486',
+    mapUrl: 'quiz_map.json?v=4',
+    phone: (window.SUNDAY || {}).phone || '475-241-4486',
+    phoneHref: (window.SUNDAY || {}).phoneHref || 'tel:+14752414486',
     bookUrl: 'book.html',
     storageKey: 'sunday_quiz_v2',
     leadsKey: 'sunday_quiz_leads'
@@ -252,77 +252,37 @@
 
   /* ---------------- Recommendation ---------------- */
   // The archetype gives the lean; the tags from its branch can override it. Renters always get the kitchen tap.
+  // Two packages. Hardness wants the softener, taste/chlorine/iron wants the carbon tank; both together is Whole home.
   function recommend() {
     var T = tags();
     var has = function (t) { return !!T[t]; };
     var P = MAP.plans;
-    var hard = has('hard'), health = has('health'), taste = has('taste'), sed = has('sed') || has('sulfur');
-    var untested = has('untested') && !has('tested');
-    var plan, why = [], alt = '';
+    var hard = has('hard') || has('skin') || has('appliances');
+    var carbon = has('taste') || has('chlorine') || has('sulfur') || has('sed') || has('city');
+    var health = has('health') || has('pfas') || has('lead') || has('baby') || has('kids');
+    var plan, why = [], alt = '', tank = '';
     var townLine = townWhy();
 
     if (has('rent')) {
-      plan = P.sink;
-      why.push('You rent, so we keep it to the kitchen tap. No plumbing changes to the house, and it comes with you when you move.');
-      if (health) why.push('Reverse osmosis is the stage that handles PFAS, lead, arsenic and nitrates at the glass.');
-      if (hard) alt = 'Spots and dry skin are hard water, and that’s a whole-house fix (Soft), which is the owner’s call. We’ll put the test numbers in writing so you have something to hand them.';
-    } else if (state.arch === 'fixer') {
-      plan = (health || taste || has('both')) ? P.complete : P.soft;
-      why.push('Spots, scale and dry skin are one problem with one cause. A softener at the main line fixes it at every faucet, not one at a time.');
-      if (has('appliances')) why.push('Scale is what shortens a water heater and dishwasher. Soft water is the cheapest appliance insurance there is.');
-      if (plan === P.complete) why.push('You also want the water you drink handled, so reverse osmosis at the kitchen tap rides along. That pair is Complete.');
-      if (has('softener')) alt = 'There’s already a softener. The test tells us whether it’s undersized, exhausted or just needs service before you buy anything new.';
-      if (has('sed')) alt = alt || 'Orange staining is iron on top of hardness. If the test confirms it, a sediment stage goes in front of the softener.';
-    } else if (state.arch === 'protector') {
-      plan = hard ? P.complete : P.sink;
-      why.push('Reverse osmosis at the kitchen tap is the stage that takes PFAS, lead, nitrates and arsenic out of the water that goes in the bottle.');
-      if (has('formula') || has('baby')) why.push('For formula and a baby’s first water, that’s the one place we’d never skip.');
-      if (has('pitcher')) why.push('A pitcher or fridge filter is carbon. It fixes taste. It does not take out PFAS, lead or nitrates. RO does.');
-      if (hard) why.push('You also mentioned spots and dry skin, so the softener handles the whole house and the RO handles the glass. That pair is Complete.');
-      if (has('well')) alt = 'On a well, the test also checks bacteria and arsenic first. If either shows, that gets handled before anything else.';
-    } else if (state.arch === 'standard') {
-      if (has('chlorine') || has('sulfur') || has('sed')) plan = hard ? P.complete : P.essential;
-      else plan = has('both') ? P.essential : P.sink;
-      if (plan === P.essential || plan === P.complete) why.push('The taste you’re describing is at every faucet, so the fix goes at the main line. Carbon takes chlorine and odor out of the water you drink, cook with and shower in.');
-      if (plan === P.sink && taste) why.push('Flat or off tastes are usually a drinking-water problem, so we start where you drink it: reverse osmosis at the kitchen tap.');
-      if (health && !taste) why.push('You can\u2019t taste PFAS, lead or nitrates. Reverse osmosis is the stage that takes them out, and the test tells you whether they\u2019re there to begin with.');
-      if (has('bottled')) why.push('A case a week is the workaround. The system is the fix, and it’s the last time you think about it.');
-      if (has('sulfur')) alt = 'Rotten egg is sulfur, and it’s usually a well. The test confirms the level, because the treatment stage depends on it.';
-      if (has('pitcher')) alt = alt || 'A fridge filter is carbon too, just small and usually past its date. This is that idea, done once, for the whole house.';
-    } else if (state.arch === 'investigator') {
-      if (has('now')) {
-        plan = (hard && health) ? P.complete : health ? P.sink : hard ? P.soft : P.essential;
-        why.push('You’ve done the reading. The test confirms your tap against the report, and the install follows the numbers.');
-      } else {
-        plan = P.test;
-        why.push('A measurement, not a pitch. The technician tests your tap, leaves the written numbers, and leaves. You compare them to the report yourself.');
-      }
-      if (has('pfas')) why.push('Reverse osmosis is the stage that takes PFAS out at the tap. Carbon alone does not reliably do it.');
-      if (has('lead')) why.push('Lead is usually the pipes, not the plant, which is exactly why the plant’s report can’t tell you.');
-      if (hard && plan === P.test) alt = 'Hardness is on record for your town. If the tap confirms it, Soft is the whole-house fix and RO at the sink covers the rest. Together that’s Complete.';
-    } else if (state.arch === 'freshstart') {
-      plan = P.test;
-      why.push('A new house gets a baseline. One test, one written report, and you know exactly what you inherited on day one.');
-      if (has('softener')) why.push('The softener that came with the house gets checked, not replaced. If it’s doing its job, you keep it.');
-      if (has('well')) why.push('A well means nobody has tested this water but the previous owner, if they ever did. Bacteria and arsenic come first.');
-      if (hard) alt = 'Spots and scale that early usually mean Soft is where this ends up. The test confirms the hardness before you decide.';
-      else if (taste) alt = 'Taste or smell on week one is usually chlorine or iron. If the test agrees, Essential at the main line is the fix.';
-      else if (sed) alt = 'Staining is iron or sediment. If the test agrees, Essential at the main line is the fix.';
-    } else { // scrutinizer
-      if (untested || (!hard && !sed && !health)) {
-        plan = P.test;
-        why.push('A test is the Scrutinizer\u2019s move: bacteria, arsenic, hardness and iron, in writing, before anyone tries to sell you anything.');
-        why.push('About 1 in 25 Connecticut wells is over the arsenic limit, and you can’t taste it. That’s the one worth seeing.');
-        if (sed) alt = 'The staining is almost certainly iron. If the test confirms it, Essential at the main line is the fix, and you’ll have the number to prove it.';
-        else if (hard) alt = 'Spots and scale are hardness. If the test confirms it, Soft is the fix. You’ll see the grains per gallon before you decide.';
-      } else {
-        plan = (hard && (sed || health)) ? P.complete : hard ? P.soft : P.essential;
-        why.push('You’ve seen it at the tap and you’ve had it tested. The system matches what the water is actually doing.');
-        if (sed) why.push('Orange staining and grit are iron and sediment. Essential takes them out at the main line, before the fixtures.');
-        if (hard) why.push('Spots and scale are hardness. A softener fixes that at every faucet.');
-      }
-      if (health) why.push('With kids drinking it, reverse osmosis at the kitchen tap is the stage for arsenic, nitrates and lead at the glass.');
+      plan = P.one;
+      tank = hard ? 'softener' : 'carbon';
+      why.push('You rent, so this is the smallest install: one tank at the main and the drinking water system at the kitchen sink. The landlord signs off on the tank; the sink system comes with you when you move.');
+    } else if (hard && carbon) {
+      plan = P.whole;
+      why.push('Spots and scale want the softener. Taste, chlorine or staining want the carbon tank. You described both, so the whole-home package covers every faucet in one install.');
+    } else {
+      plan = P.one;
+      tank = hard ? 'softener' : (carbon ? 'carbon' : '');
+      if (hard) why.push('Spots, scale and dry skin are one problem with one cause. The softener at the main fixes it at every faucet, not one at a time.');
+      if (carbon && !hard) why.push('What you taste or see at the tap is handled at the main line. The carbon tank takes chlorine, odor and sediment out before the water reaches a faucet.');
+      if (!hard && !carbon) why.push('Nothing is bugging you yet, and that is the right time to look. The free test picks which tank the main line needs; the drinking water system is in either way.');
     }
+    if (health) why.push('The reverse osmosis system at the kitchen sink is the stage that takes PFAS, lead, nitrates and arsenic out of the water you drink and cook with. It is included with every package.');
+    if (has('formula') || has('baby')) why.push('For formula and a baby’s first water, the kitchen sink system is the one place we’d never skip.');
+    if (has('pitcher')) why.push('A pitcher or fridge filter is carbon. It fixes taste. It does not take out PFAS, lead or nitrates. Reverse osmosis does.');
+    if (has('softener')) alt = 'There’s already a softener. The free test tells us whether it’s undersized, exhausted or just needs service before anything is replaced.';
+    if (has('well') && !alt) alt = 'On a well, the test also checks bacteria and arsenic first. If either shows, that gets handled before anything else.';
+    if (tank && plan === P.one) why.push('For your tank at the main we’d start with the ' + (tank === 'softener' ? 'softener' : 'carbon filter') + '. The ten-minute test confirms it before anything is ordered.');
 
     if (townLine) why.push(townLine);
     return { plan: plan, why: why.slice(0, 4), alt: alt };
@@ -388,7 +348,7 @@
       ? '<img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" width="104" height="104">'
       : '<span class="sq-result-ic" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 56 56"><path d="M28 6c-7 11-15 19-15 29a15 15 0 0 0 30 0c0-10-8-18-15-29z" fill="#3E8F74" stroke="#0E2E2C" stroke-width="2.5" stroke-linejoin="round"/><path d="M21 36a7 7 0 0 0 7 7" fill="none" stroke="#F3EDDC" stroke-width="2.5" stroke-linecap="round"/></svg></span>';
     var slots = ['Weekday morning', 'Weekday afternoon', 'Weekday evening', 'Saturday'];
-    var isTest = p === MAP.plans.test;
+    var isTest = false;
     // A renter keeps the identity but the fix moves to the kitchen tap; the archetype's lead would contradict the plan.
     var lead = tags().rent
       ? 'Renting doesn\u2019t change what kind of person you are. It changes where the fix goes: the kitchen tap, with the numbers in writing for whoever owns the pipes.'
@@ -397,12 +357,14 @@
       '<p class="sq-result-arch clear-caps"><span aria-hidden="true">' + esc(archShort().charAt(0)) + '</span><span>' + esc(a.name) + '</span></p>' +
       '<h2 class="sq-q clear-display">' + rich(a.resultHead) + '</h2>' +
       '<p class="sq-result-lead">' + rich(lead) + '</p>' +
-      '<div class="sq-result-hero">' + art + '<div>' + (p.flag ? '<span class="sq-result-flag clear-caps">' + esc(p.flag) + '</span>' : '') + '<div class="sq-result-name clear-display">' + esc(p.name) + '</div><p class="sq-result-detail">' + esc(p.detail) + '</p></div></div>' +
+      '<div class="sq-result-hero">' + art + '<div>' + (p.flag ? '<span class="sq-result-flag clear-caps">' + esc(p.flag) + '</span>' : '') + '<div class="sq-result-name clear-display">' + esc(p.name) + '</div><p class="sq-result-price clear-display">' + money(p.price) + '<span> installed</span></p><p class="sq-result-detail">' + esc(p.detail) + '</p></div></div>' +
+      '<ul class="sq-included">' + (MAP.included || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<p class="sq-terms">' + esc((MAP.terms || {}).guarantee || '') + ' ' + esc((MAP.terms || {}).deposit || '') + ' ' + esc((MAP.terms || {}).cancel || '') + ' <strong>' + esc((MAP.terms || {}).deadline || '') + '</strong></p>' +
       '<p class="clear-caps" style="font-size:13px;margin:0 0 10px;color:#3E8F74">Why this fits ' + article(archShort()) + ' ' + esc(archShort()) + '</p>' +
       '<ul class="sq-why">' + r.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
       (r.alt ? '<p class="sq-alt">' + esc(r.alt) + '</p>' : '') +
-      '<div class="sq-next"><h3 class="clear-display">' + (isTest ? 'Step one: the free in-home test.' : 'Next: the free in-home test.') + '</h3>' +
-      '<p class="sq-help" style="margin-bottom:0">A technician tests your tap in ' + esc(state.a.town || 'your town') + ', walks you through the numbers, and leaves you a written report. The price comes after you see your water.</p>' +
+      '<div class="sq-next"><h3 class="clear-display">Next: the free ten-minute test.</h3>' +
+      '<p class="sq-help" style="margin-bottom:0">A technician tests your tap in ' + esc(state.a.town || 'your town') + ' in about ten minutes, walks you through the numbers, and leaves you a written report. No charge, no obligation.</p>' +
       '<p class="clear-caps" style="font-size:13px;margin:16px 0 0">Best time for you</p>' +
       '<div class="sq-chips" id="sqSlots">' + slots.map(function (s) { return '<button type="button" class="chip clear-btn" aria-pressed="' + (state.a.slot === s) + '">' + s + '</button>'; }).join('') + '</div>' +
       '<a id="sqBook" class="sq-btn clear-caps" href="' + bookHref(p) + '">Book my free water test</a>' +
@@ -411,6 +373,7 @@
       '</div>';
   }
 
+  function money(n) { return '$' + Number(n || 0).toLocaleString('en-US'); }
   function planKey(p) { var k = ''; Object.keys(MAP.plans).forEach(function (x) { if (MAP.plans[x] === p) k = x; }); return k; }
 
   function bookHref(plan) {

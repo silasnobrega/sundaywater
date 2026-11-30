@@ -8,9 +8,9 @@
       "glyph": "🔎",
       "identity": "You’re on a well, and you know what that means: nobody is checking this water but you. You don’t take the inspector’s word, the neighbor’s word, or “it’s always been fine.” You want to see it.",
       "shift": "Scrutinizers don’t guess. They *test.* Then they decide.",
-      "resultHead": "Scrutinizers test first. Here’s what the test is *for.*",
-      "resultLead": "Nobody tests a private well but the owner. The free test puts numbers on bacteria, arsenic, hardness and iron. You decide from there.",
-      "lean": "test"
+      "resultHead": "Scrutinizers see the numbers first. *Here’s the plan.*",
+      "resultLead": "The free in-home test comes first and takes about ten minutes. Then the system matches what the water is actually doing, at a price you already know.",
+      "lean": "one"
     },
     "protector": {
       "name": "The Protector",
@@ -20,7 +20,7 @@
       "shift": "Protectors don’t hope it’s fine. They *make sure.*",
       "resultHead": "Protectors make sure. *Here’s how.*",
       "resultLead": "The water in the bottle is the one thing in the house you can’t check by looking. The test does, and the system handles what it finds.",
-      "lean": "sink"
+      "lean": "one"
     },
     "fixer": {
       "name": "The Fixer",
@@ -30,7 +30,7 @@
       "shift": "Fixers fix the *cause,* not the symptom.",
       "resultHead": "Fixers fix the cause. *Here’s yours.*",
       "resultLead": "Scale, spots and dry skin are one problem with one cause: hard water. You fix it once, at the main line, for every faucet.",
-      "lean": "soft"
+      "lean": "whole"
     },
     "investigator": {
       "name": "The Investigator",
@@ -39,8 +39,8 @@
       "identity": "You pulled the utility report. You know what TTHM and PFAS are. What you don’t have is the number from your own kitchen tap, and you know a plant report isn’t that.",
       "shift": "Investigators don’t settle for the plant’s numbers. They get *their own.*",
       "resultHead": "Investigators get their own numbers. *Here’s the plan.*",
-      "resultLead": "The utility reports on the plant. The test reports on your tap. Those are different numbers, and only one of them is yours.",
-      "lean": "test"
+      "resultLead": "The utility reports on the plant. The free ten-minute test reports on your tap. The system follows the numbers, and the price is on the table before anyone visits.",
+      "lean": "one"
     },
     "freshstart": {
       "name": "The Fresh Start",
@@ -49,8 +49,8 @@
       "identity": "You just took the keys. You’re the kind of person who finds out what you inherited before it becomes a problem: the roof, the furnace, and the water.",
       "shift": "Fresh Starts don’t inherit someone else’s shortcuts. They set *their own baseline.*",
       "resultHead": "Fresh Starts set a baseline. *Here’s yours.*",
-      "resultLead": "One test, one written report, and you know exactly what this house’s water is on day one. Everything after that is a decision, not a guess.",
-      "lean": "test"
+      "resultLead": "One free ten-minute test, one written report, and you know exactly what this house’s water is on day one. The system and the price are below, so nothing is a surprise.",
+      "lean": "one"
     },
     "standard": {
       "name": "The Standard-Setter",
@@ -60,7 +60,7 @@
       "shift": "Standard-Setters don’t work around it. They *raise the tap* to the standard.",
       "resultHead": "Standard-Setters raise the tap. *Here’s how.*",
       "resultLead": "Bottled water is a workaround with a weekly bill. The fix is at the tap, built for what you can and can’t taste, and it’s the last time you think about it.",
-      "lean": "essential"
+      "lean": "one"
     }
   },
   "openers": [
@@ -1010,41 +1010,33 @@
     ]
   },
   "plans": {
-    "essential": {
-      "name": "Essential",
-      "detail": "Whole-house sediment + carbon filter. Every faucet.",
+    "one": {
+      "name": "One tank + drinking water",
+      "price": 3495,
+      "detail": "A softener or a carbon filter at the main, plus a reverse osmosis drinking water system at the kitchen sink. Installed by a licensed Connecticut plumber.",
       "image": "assets/price-essential.png",
-      "alt": "A blue sediment filter beside two whole-house tanks",
-      "interest": "Whole-house filter"
+      "alt": "A whole-house tank beside the main line",
+      "interest": "One tank + drinking water"
     },
-    "soft": {
-      "name": "Soft",
-      "detail": "Whole-house water softener. Stops scale, softens laundry, skin and hair.",
-      "image": "assets/price-soft.png",
-      "alt": "A water softener tank beside a brine tank",
-      "interest": "Water softener",
-      "flag": "Most popular"
-    },
-    "complete": {
-      "name": "Complete",
-      "detail": "Softener for the whole house + reverse osmosis at the kitchen tap.",
+    "whole": {
+      "name": "Whole home",
+      "price": 4795,
+      "detail": "A softener and a carbon filter at the main, plus the reverse osmosis drinking water system. Installed by a licensed Connecticut plumber.",
       "image": "assets/price-complete.png",
-      "alt": "Filters, a softener, and a brine tank together",
-      "interest": "Drinking water (RO)"
-    },
-    "sink": {
-      "name": "Kitchen tap",
-      "detail": "Reverse osmosis at the sink. Clean drinking, cooking and formula water, no changes to the rest of the house.",
-      "image": "",
-      "alt": "",
-      "interest": "Drinking water (RO)"
-    },
-    "test": {
-      "name": "Free test first",
-      "detail": "A technician tests the tap, walks you through the results, and leaves. The system comes after you see your water.",
-      "image": "",
-      "alt": "",
-      "interest": "Not sure yet"
+      "alt": "A softener and a carbon filter together with a drinking water system",
+      "interest": "Whole home",
+      "flag": "Most complete"
     }
+  },
+  "included": [
+    "The reverse osmosis drinking water system",
+    "A spare filter set",
+    "Fridge and ice maker hookup where the fridge is within reach"
+  ],
+  "terms": {
+    "guarantee": "90 days. Not happy, we take it out and refund you.",
+    "deposit": "$500 deposit at signing, balance due on install.",
+    "cancel": "3-business-day cancellation.",
+    "deadline": "Sign by December 24 to lock this price."
   }
 }
