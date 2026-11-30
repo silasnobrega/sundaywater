@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Test my water — Sunday Water Co.</title>
-  <meta name="description" content="Book a free in-home water test for your Connecticut home. A technician tests your tap, walks you through the results, and leaves.">
+  <title>Book a free water test or get a price — Sunday Water Co.</title>
+  <meta name="description" content="Book a free ten-minute in-home water test, or ask us to call you with a price. Two packages, $3,495 or $4,795 installed, 90-day guarantee. Sign by December 24 to lock the price.">
   <meta name="theme-color" content="#0E2E2C">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playball&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.png?v=4" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon.png?v=4">
-  <link rel="stylesheet" href="styles.css?v=97">
+  <link rel="stylesheet" href="styles.css?v=100">
   <script src="data/ct-towns-map.js" defer></script>
+  <script src="site-config.js?v=1"></script>
   <script src="leads.js?v=1" defer></script>
-  <script src="app.js?v=36" defer></script>
+  <script src="app.js?v=37" defer></script>
 </head>
 <body>
 
@@ -59,18 +60,25 @@
   <section class="clear-sec" style="position: relative; padding: 48px 20px 80px">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start">
       <div style="flex: 1 1 340px; min-width: 0; padding-top: 8px">
-        <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">Free in-home water test</div>
+        <div class="clear-caps eyebrow" style="font-size: 14px">Free in-home water test</div>
         <h1 class="clear-display book-title" style="font-size: clamp(38px, 5.2vw, 72px); margin: 12px 0 18px">Test my water. <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">Decide later.</span></h1>
         <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0 0 30px">A local technician tests your tap, walks you through the results, and leaves. No pressure, no obligation.</p>
         <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 17px; font-weight: 700">
           <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">1</span>Pick a time that works</li>
-          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">2</span>We test hardness, iron, chlorine and more</li>
-          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">3</span>You get a written report to keep</li>
+          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">2</span>Ten minutes: we test hardness, iron, chlorine and more</li>
+          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">3</span>You get a written report and a price you already know: $3,495 or $4,795 installed</li>
         </ol>
       </div>
       <div class="clear-sticker clear-formcard" style="flex: 1 1 460px; min-width: 0; background: #F3EDDC; border-radius: 28px; padding: 32px; box-shadow: var(--shadow)">
         <!-- Submit sends the lead through leads.js (Google Form -> "Website Leads" sheet + email alert), then shows the confirmation. -->
         <form id="bookForm" style="display: flex; flex-direction: column; gap: 18px">
+          <fieldset class="want-field">
+            <legend class="clear-caps">What would you like?</legend>
+            <div class="want-row" id="wantRow">
+              <label class="want-opt"><input type="radio" name="want" value="visit" checked><span class="want-card"><span class="clear-display">Book the free test</span><span>A plumber tests your tap in about ten minutes.</span></span></label>
+              <label class="want-opt"><input type="radio" name="want" value="call"><span class="want-card"><span class="clear-display">Call me with a price</span><span>We’ll call, ask a few questions and quote one of the two packages.</span></span></label>
+            </div>
+          </fieldset>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
             <div><label for="fName" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Full name</label><input id="fName" name="name" class="clear-field" type="text" autocomplete="name" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>
             <div><label for="fPhone" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Phone</label><input id="fPhone" name="phone" class="clear-field" type="tel" autocomplete="tel" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>
@@ -88,9 +96,8 @@
           <fieldset style="border: 0; padding: 0; margin: 0">
             <legend class="clear-caps" style="font-size: 13px; margin-bottom: 9px">What are you curious about?</legend>
             <div id="interests" style="display: flex; flex-wrap: wrap; gap: 8px">
-              <button type="button" class="chip clear-btn" aria-pressed="false">Water softener</button>
-              <button type="button" class="chip clear-btn" aria-pressed="false">Drinking water (RO)</button>
-              <button type="button" class="chip clear-btn" aria-pressed="false">Whole-house filter</button>
+              <button type="button" class="chip clear-btn" aria-pressed="false">One tank + drinking water</button>
+              <button type="button" class="chip clear-btn" aria-pressed="false">Whole home</button>
               <button type="button" class="chip clear-btn" aria-pressed="false">Not sure yet</button>
             </div>
           </fieldset>
@@ -120,7 +127,7 @@
   <footer class="clear-foot" style="position: relative; background: #0E2E2C; color: #F3EDDC; padding: 40px 28px 28px">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
       <a href="index.html" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Back to Sunday</a>
-      <span style="color: rgba(243,237,220,.7); display: inline-flex; align-items: center; min-height: 44px">© 2026 Sunday</span>
+      <span style="color: rgba(243,237,220,.7); display: inline-flex; align-items: center; min-height: 44px; flex-wrap: wrap; gap: 6px 14px">© 2026 Sunday Water Co. · <a href="tel:+14752414486" style="color: inherit; text-decoration: none">475-241-4486</a> · <a href="mailto:garrett@sundaywaterct.com" style="color: inherit; text-decoration: none">garrett@sundaywaterct.com</a> · CT <span data-site="hic">HIC.0707727</span> · <span data-site="legal">Sunday Water Co. is a d/b/a of Liska Capital LLC.</span></span>
     </div>
   </footer>
 
