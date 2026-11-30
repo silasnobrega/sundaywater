@@ -169,6 +169,20 @@
 
   var form = $('bookForm');
   var booked = $('booked');
+  var wantInputs = Array.prototype.slice.call(form.querySelectorAll('input[name="want"]'));
+  var submitBtn = form.querySelector('button[type="submit"]');
+  function paintWant() {
+    var call = wantInputs.some(function (i) { return i.value === 'call' && i.checked; });
+    if (submitBtn) submitBtn.textContent = call ? 'Call me with a price' : 'Book my free water test';
+    var slotsWrap = $('slots'); if (slotsWrap) { var lg = slotsWrap.parentNode.querySelector('legend'); if (lg) lg.textContent = call ? 'Best time to call' : 'Preferred time'; }
+  }
+  wantInputs.forEach(function (i) { i.addEventListener('change', paintWant); });
+  if (wantInputs.length) paintWant();
+  try {
+    var planPick = new URLSearchParams((location.hash || '').replace(/^#/, '')).get('plan');
+    var planLabel = { one: 'One tank + drinking water', whole: 'Whole home' }[planPick];
+    if (planLabel) interestButtons.forEach(function (b) { if (b.textContent.trim() === planLabel) b.setAttribute('aria-pressed', 'true'); });
+  } catch (err) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = new FormData(form);
@@ -176,11 +190,26 @@
     var slot = slotButtons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
     data.append('preferred_time', slot ? slot.textContent : '');
 
-    // TODO: send `data` to your form backend / CRM here, e.g.
-    // fetch('https://formspree.io/f/XXXXXXX', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    // Send the lead (leads.js: Google Form -> "Website Leads" sheet + email alert).
+    if (window.SundayLeads) {
+      var known = { name: 1, phone: 1, email: 1, street: 1, town: 1, interests: 1, preferred_time: 1 };
+      var extra = [];
+      data.forEach(function (v, k) { if (!known[k] && v) extra.push(k.replace(/_/g, ' ') + ': ' + v); });
+      var handoff = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      if (handoff.get('plan')) extra.push('Water check plan: ' + handoff.get('plan'));
+      if (handoff.get('archetype')) extra.push('Water check type: ' + handoff.get('archetype'));
+      var wantCall = !!form.querySelector('input[name="want"][value="call"]:checked');
+      window.SundayLeads.send((wantCall ? 'Call me with a price' : 'Booking form') + ' (' + (document.body.getAttribute('data-page') || location.pathname.replace(/^\/|\.html$/g, '') || 'home') + ')', {
+        name: data.get('name'), phone: data.get('phone'), email: data.get('email'),
+        street: data.get('street'), town: data.get('town'),
+        lines: [wantCall ? 'Wants: a call with a price' : 'Wants: in-home water test', 'Package interest: ' + (data.get('interests') || 'not picked'), 'Best time: ' + (data.get('preferred_time') || 'not picked')].concat(extra)
+      });
+    }
 
-    $('bookedSummary').textContent = 'Water test in ' + (data.get('town') || 'your town') +
-      (slot ? ', ' + slot.textContent.toLowerCase() : '') + ". We'll text you to confirm.";
+    var wantsCall = !!form.querySelector('input[name="want"][value="call"]:checked');
+    $('bookedSummary').textContent = wantsCall
+      ? 'We\u2019ll call you' + (slot ? ' ' + slot.textContent.toLowerCase() : '') + ' with a price for ' + (data.get('town') || 'your home') + '. Two packages: $3,495 or $4,795 installed.'
+      : 'Water test in ' + (data.get('town') || 'your town') + (slot ? ', ' + slot.textContent.toLowerCase() : '') + '. About ten minutes. We\u2019ll text you to confirm.';
     form.hidden = true;
     booked.hidden = false;
   });

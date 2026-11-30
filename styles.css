@@ -11,7 +11,8 @@
   --cream: #F3EDDC;
   --card: #FAF6EA;          /* a shade lighter than the page, for cards */
   --seafoam: #8FC9B5;       /* brand paint: big fields, the truck */
-  --seafoam-deep: #3E8F74;  /* seafoam dark enough to read as text on cream */
+  --seafoam-deep: #2E6B56;  /* seafoam dark enough to read as small text on cream (5.3:1) */
+  --seafoam-mid: #3E8F74;   /* the script accent on large type */
   --blue: #3E8F74;          /* legacy name for the deep seafoam */
   --mint: #A9D4C4;
   --brick: #B6432F;         /* accent / CTA: the primary button, the active card, one starburst */
@@ -19,7 +20,7 @@
   --sun: #B6432F;           /* legacy name for the accent */
   --tomato: #B6432F;
   --ink-2: #3D564C;
-  --ink-3: #5A6E64;
+  --ink-3: #4C6158;
   --r-card: 14px;
   --r-btn: 12px;
   --shadow: 0 2px 0 rgba(14, 46, 44, .18), 0 14px 28px -18px rgba(14, 46, 44, .45);
@@ -1266,7 +1267,7 @@ div:not([style*="text-align: center"]) > .eyebrow::before { display: none; }
 /* Pricing: the featured card is ink on halftone; "Most popular" is a starburst. */
 .clear-card { position: relative; }
 .system-flag {
-  position: absolute; top: -18px; right: 14px; z-index: 2;
+  position: absolute; top: 12px; right: 12px; z-index: 2;
   width: 92px; height: 92px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
   font-size: 11px; line-height: 1.1; letter-spacing: .08em;
@@ -1412,5 +1413,93 @@ div:not([style*="text-align: center"]) > .eyebrow::before { display: none; }
 .stage-pin .stage-meter { background: rgba(14, 46, 44, .18) !important; border-color: var(--ink) !important; }
 .stage-wave path { fill: var(--paper); }
 /* seafoam as text stays deep enough to read */
-.eyebrow, .clear-script, .sq-eyebrow, .sq-q .clear-script, .problem-heading .clear-script, .problem-kicker, .card-fit .clear-caps, .stage-card .stage-tag { color: var(--seafoam-deep); }
+.eyebrow, .sq-eyebrow, .problem-kicker, .card-fit .clear-caps, .stage-card .stage-tag { color: var(--seafoam-deep); }
+.clear-script, .sq-q .clear-script, .problem-heading .clear-script { color: var(--seafoam-mid); }
 .sunday-hero h1 .clear-script, .clear-cta .clear-script, .clear-featured .clear-script, .stage-head .clear-script { color: inherit; }
+
+/* ---------- Offer: two packages, included, guarantee, terms ---------- */
+.systems-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; margin: 0 auto; }
+@media (max-width: 720px) { .systems-row-2 { grid-template-columns: 1fr; } }
+.price-tag { margin: -4px 0 0; font-size: clamp(40px, 4.2vw, 52px); line-height: 1; display: flex; align-items: baseline; gap: 10px; }
+.price-tag-note { font-family: 'Archivo', sans-serif; font-weight: 600; font-stretch: 100%; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink-3); }
+.clear-featured .price-tag-note { color: rgba(243,237,220,.75); }
+.offer-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; max-width: 1040px; margin: 40px auto 0; padding: 28px 0 0; border-top: 1.5px solid var(--ink); }
+@media (max-width: 860px) { .offer-terms { grid-template-columns: 1fr; gap: 22px; } }
+.offer-terms-label { margin: 0 0 10px; font-size: 12px; color: var(--seafoam-deep); }
+.offer-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.offer-list li { padding-left: 18px; position: relative; }
+.offer-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--seafoam-deep); border: 1.5px solid var(--ink); }
+.offer-guarantee { font-size: clamp(36px, 4vw, 48px); line-height: 1; margin: 0 0 6px; color: var(--brick); }
+.offer-text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.offer-deadline { margin: 12px 0 0; font-size: 15px; color: var(--ink); font-weight: 600; }
+.offer-deadline .clear-caps { background: var(--brick); color: var(--cream); padding: 4px 10px; border-radius: 6px; font-size: 12px; margin-right: 6px; }
+
+/* ---------- What we install ---------- */
+.gear-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1000px) { .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gear-grid { grid-template-columns: 1fr; } }
+.gear-card { background: var(--card); border-radius: var(--r-card); padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.gear-card h3 { font-size: 22px; margin: 4px 0 0; line-height: .95; }
+.gear-card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.gear-card .gear-cert { font-size: 13px; color: var(--ink-3); border-top: 1px solid rgba(14,46,44,.18); padding-top: 10px; margin-top: auto; }
+.gear-card .gear-cert sup a { color: var(--seafoam-deep); text-decoration: none; font-weight: 700; }
+.gear-photo { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--paper); border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+.gear-photo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
+.gear-photo-empty { background-color: var(--seafoam); background-image: radial-gradient(rgba(14, 46, 44, .14) 1px, transparent 1.3px); background-size: 7px 7px; }
+.gear-photo-empty span { font-size: 12px; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 12px; border-radius: 999px; background: var(--cream); }
+.gear-creds { text-align: center; font-size: 14px; color: var(--ink-2); margin: 34px auto 0; max-width: 820px; line-height: 1.6; }
+
+/* ---------- Reviews (hidden until real ones exist) ---------- */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: left; }
+@media (max-width: 860px) { .reviews-grid { grid-template-columns: 1fr; } }
+.review-card { background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--r-card); padding: 20px; box-shadow: var(--shadow); }
+.review-card p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.review-card cite { font-style: normal; font-size: 13px; color: var(--ink-3); }
+
+/* ---------- Booking: what would you like ---------- */
+.want-field { border: 0; padding: 0; margin: 0 0 18px; }
+.want-field legend { font-size: 13px; margin-bottom: 9px; }
+.want-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .want-row { grid-template-columns: 1fr; } }
+.want-opt { position: relative; cursor: pointer; }
+.want-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.want-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); min-height: 76px; transition: background .2s, color .2s; }
+.want-card .clear-display { font-size: 18px; }
+.want-card > span:last-child { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.want-opt input:checked + .want-card { background: var(--brick); color: var(--cream); border-color: var(--brick); }
+.want-opt input:checked + .want-card > span:last-child { color: rgba(243,237,220,.85); }
+.want-opt input:focus-visible + .want-card { box-shadow: 0 0 0 4px rgba(182, 67, 47, .35); }
+
+/* ---------- Town pages ---------- */
+.town-hero { background: var(--ink); color: var(--cream); padding: 72px 20px 56px; background-image: radial-gradient(rgba(243, 237, 220, .13) 1px, transparent 1.3px); background-size: 7px 7px; }
+.town-hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: .9; margin: 10px 0 14px; }
+.town-hero p { font-size: 18px; line-height: 1.5; color: rgba(243,237,220,.88); max-width: 46rem; margin: 0; }
+.town-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: start; }
+@media (max-width: 860px) { .town-grid { grid-template-columns: 1fr; } }
+.town-facts { border-top: 1.5px solid var(--ink); }
+.town-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(14,46,44,.2); font-size: 15px; }
+.town-facts div span:first-child { color: var(--ink-3); }
+.town-facts div span:last-child { font-weight: 700; text-align: right; }
+.town-read { display: grid; gap: 10px; }
+.town-read .reading { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--card); font-size: 15px; }
+.town-read .reading b { font-weight: 800; }
+.town-read .reading small { grid-column: 1 / -1; color: var(--ink-3); font-size: 13px; }
+.town-read .reading > span:first-child small { display: block; grid-column: auto; margin-top: 2px; }
+.town-read .reading.is-over { border-color: var(--brick); }
+.town-read .reading.is-over b { color: var(--brick); }
+.town-note { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 14px 0 0; }
+
+/* ---------- Taste pass: focus, labels, contrast ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
+.clear-foot a:focus-visible, .utility-bar a:focus-visible, .sq-bar a:focus-visible, .sq-bar button:focus-visible { outline-color: var(--cream); }
+.hero-label { flex: 1 1 100%; font-size: 11px; color: var(--ink-2); padding: 6px 20px 0; }
+.sunday-hero .sunday-in-3 { color: #fff !important; text-shadow: 0 1px 3px rgba(14,46,44,.9), 0 2px 16px rgba(14,46,44,.8) !important; }
+.map-sound { text-shadow: 0 1px 3px rgba(14,46,44,.85); }
+.clear-navlinks .clear-navlink { text-shadow: 0 1px 3px rgba(14,46,44,.8); }
+.problem-em { color: #A33B29; }
+.gear-card .gear-cert, .town-note, .problem-caption { color: var(--ink-2) !important; }
+.systems-row .clear-card { overflow: visible; }
+.eyebrow-on-dark { color: var(--mint) !important; }
+.stage-head .eyebrow { color: var(--ink) !important; }
+#heroAddr:focus-visible, .clear-dark-field:focus-visible, .clear-field:focus-visible, select:focus-visible { outline: 3px solid var(--brick) !important; outline-offset: 2px; }
+.problem-body sup a:focus-visible { outline-offset: 1px; }

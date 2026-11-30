@@ -29,7 +29,7 @@ Each archetype has:
 
 **Pain points.** Well never tested, or tested once at the inspection years ago. Orange staining, rotten-egg smell, grit. The quiet worry of a tap that looks fine. Arsenic and bacteria in CT wells (about 1 in 25 CT wells is over the arsenic limit).
 
-**Lean.** Free test first → Essential (sediment + carbon) if iron/sediment shows; Soft if hardness; Complete if both plus health.
+**Lean.** One tank + drinking water; Whole home if the tap shows both hardness and taste/iron.
 
 ---
 
@@ -44,7 +44,7 @@ Each archetype has:
 
 **Pain points.** Formula mixed with tap water. PFAS, lead, nitrates. Pitcher filters that don't do what people think. Not knowing if it's city or well. Renting and feeling stuck.
 
-**Lean.** Kitchen tap RO (drinking and formula water) → Complete if the house also has hard water.
+**Lean.** One tank + drinking water (the RO at the sink is the point); Whole home if the house also has hard water and taste.
 
 ---
 
@@ -59,7 +59,7 @@ Each archetype has:
 
 **Pain points.** Scale on fixtures and glass. Dry skin and hair, stiff laundry. Water heater and dishwasher wearing out. A softener that came with the house and isn't keeping up.
 
-**Lean.** Soft (whole-house softener) → Complete if they also want the kitchen tap handled. Renters get the kitchen tap and a line to take to the landlord.
+**Lean.** Whole home when hardness comes with taste or staining; otherwise One tank with the softener. Renters get One tank and a landlord note.
 
 ---
 
@@ -74,7 +74,7 @@ Each archetype has:
 
 **Pain points.** PFAS and disinfection byproducts in the CCR. Legal limit vs. health guideline gap. Wanting a measurement, not a sales call. Distrust of the "free test" as a sales trick.
 
-**Lean.** Free test first, framed as a measurement → Kitchen tap RO for PFAS/lead → Complete if hardness is also on record.
+**Lean.** One tank + drinking water; Whole home if hardness is on record alongside a taste or chlorine complaint.
 
 ---
 
@@ -89,7 +89,7 @@ Each archetype has:
 
 **Pain points.** Unknown equipment left behind (a softener, an under-sink filter, a well). First-week surprises: taste, spots, staining. Wanting one clean answer so they can move on to the next item.
 
-**Lean.** Free test first (the baseline) → whatever the water shows. Inherited softener → service check before anything new.
+**Lean.** One tank + drinking water, with the free test picking which tank; Whole home if the first week showed both scale and taste.
 
 ---
 
@@ -104,7 +104,7 @@ Each archetype has:
 
 **Pain points.** Not trusting what they can't taste (PFAS, lead). Chlorine / pool taste on city water. Metallic or rotten-egg taste on well water. Cases of bottled water every week. A fridge filter that's past its date.
 
-**Lean.** Essential (whole-house carbon) for chlorine taste on every faucet → Kitchen tap RO if it's really about the glass → Complete for both.
+**Lean.** One tank (carbon) + drinking water; Whole home if spots and scale are there too.
 
 ---
 

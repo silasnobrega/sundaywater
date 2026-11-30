@@ -95,7 +95,8 @@
 
   /* ---------- state ---------- */
   var phoneQuery = window.matchMedia('(max-width: 720px)');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.webdriver || /[?&]capture\b/.test(location.search);
+  // Reduced motion (or ?capture for a static screenshot) shows the finished scene instead of scrubbing.
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]capture\b/.test(location.search);
   var progress = still ? 1 : 0;
   var raf = false, dpr = 1, ready = false;
 

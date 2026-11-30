@@ -331,3 +331,12 @@
 .sq-pop-later { display: block; width: 100%; margin: 10px 0 0; min-height: 40px; background: none; border: 0; color: var(--ink-3); font: inherit; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; cursor: pointer; }
 @media (max-width: 720px) { .sq-pop { display: flex; } }
 @media (prefers-reduced-motion: reduce) { .sq-pop, .sq-pop-card { transition: none; } }
+
+/* ---------- Result: price, included, terms ---------- */
+.sq-result-price { margin: 4px 0 2px; font-size: 30px; line-height: 1; color: var(--sq-cream); }
+.sq-result-price span { font-family: 'Archivo', sans-serif; font-weight: 600; font-stretch: 100%; text-transform: none; letter-spacing: 0; font-size: 13px; color: rgba(243,237,220,.75); margin-left: 8px; }
+.sq-included { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--sq-ink); }
+.sq-included li { padding-left: 18px; position: relative; }
+.sq-included li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; border-radius: 50%; background: var(--sq-sea); border: 1.5px solid var(--sq-ink); }
+.sq-terms { margin: 0 0 18px; font-size: 13px; line-height: 1.5; color: var(--sq-ink-3); }
+.sq-terms strong { color: var(--sq-ink); }

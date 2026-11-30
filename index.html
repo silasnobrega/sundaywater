@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sunday — Good Water. Good Living.</title>
-  <meta name="description" content="Sunday Water Co. Water testing and filtration for Connecticut homes. Check what's in your town's water, then book a free in-home test.">
+  <title>Sunday Water Co. — Whole-home water filtration, $3,495 or $4,795 installed</title>
+  <meta name="description" content="Two packages, upfront prices: one tank plus drinking water for $3,495, or the whole home for $4,795, installed by a licensed Connecticut plumber with a 90-day guarantee. Free ten-minute in-home water test. Sign by December 24 to lock the price.">
   <meta name="theme-color" content="#3E8F74">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playball&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.png?v=4" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon.png?v=4">
-  <link rel="stylesheet" href="styles.css?v=97">
-  <link rel="stylesheet" href="quiz.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=100">
+  <link rel="stylesheet" href="quiz.css?v=13">
   <script src="clear-water-report/data/ct-water-quality.js" defer></script>
   <script src="data/ct-towns-map.js" defer></script>
-  <script src="app.js?v=35" defer></script>
-  <script src="drop.js?v=2" defer></script>
+  <script src="site-config.js?v=1"></script>
+  <script src="leads.js?v=1" defer></script>
+  <script src="app.js?v=37" defer></script>
+  <script src="drop.js?v=3" defer></script>
 </head>
 <body>
 
@@ -35,7 +37,7 @@
           <div class="clear-navlinks clear-caps" style="display: flex; align-items: center; gap: 26px; font-size: 16px; margin-right: 10px">
             <a href="#map" class="clear-navlink" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">Water map</a>
             <a href="#filtration" class="clear-navlink" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">Filtration</a>
-            <a href="#pricing" class="clear-navlink" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">Systems</a>
+            <a href="#pricing" class="clear-navlink" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">Pricing</a>
             <a href="about.html" class="clear-navlink" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">About</a>
             <a href="tel:+14752414486" class="clear-btn" style="text-decoration: none; background: var(--ink); color: #fff; padding: 0 18px; border-radius: var(--r-btn); min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap">475-241-4486</a>
           </div>
@@ -50,7 +52,7 @@
         <a href="start.html" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water check</a>
       <a href="#map" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water map</a>
         <a href="#filtration" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Filtration</a>
-        <a href="#pricing" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Systems</a>
+        <a href="#pricing" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Pricing</a>
         <a href="about.html" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">About</a>
         <div class="menu-actions" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 4px 4px">
           <a href="start.html" class="clear-caps btn-butter" style="text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: var(--r-btn); min-height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 1.5px solid var(--ink)">Find my system &rarr;</a>
@@ -70,8 +72,8 @@
         <p class="hero-lede hero-promise">Simple, dependable water filtration for Connecticut families who want to feel good about every glass.</p>
       </div>
       <form id="heroForm" action="start.html" method="get" class="clear-search clear-sticker sunday-in-3" style="position: relative; z-index: 30; width: min(620px, 100%); display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: var(--r-btn); background: #F3EDDC; box-shadow: var(--shadow)">
-        <label for="heroAddr" class="visually-hidden">Street address and town</label>
-        <input id="heroAddr" name="address" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="heroAddrList" autocomplete="off" spellcheck="false" placeholder="123 Main St, Glastonbury" style="flex: 1 1 220px; min-width: 0; border: 0; outline: none; font: inherit; font-weight: 600; font-size: 17px; padding: 12px 20px; color: #0E2E2C; background: transparent; min-height: 50px; border-radius: var(--r-btn)">
+        <label for="heroAddr" class="clear-caps hero-label">Your street and town</label>
+        <input id="heroAddr" name="address" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="heroAddrList" autocomplete="off" spellcheck="false" placeholder="Street and town" style="flex: 1 1 220px; min-width: 0; border: 0; font: inherit; font-weight: 600; font-size: 17px; padding: 12px 20px; color: #0E2E2C; background: transparent; min-height: 50px; border-radius: var(--r-btn)">
         <ul id="heroAddrList" class="addr-suggest" role="listbox" aria-label="Address suggestions" hidden></ul>
         <button type="submit" class="clear-caps clear-btn btn-butter" style="flex: 0 0 auto; background: #0E2E2C; color: #F3EDDC; border: 0; border-radius: var(--r-btn); font: inherit; font-size: 17px; padding: 12px 28px; cursor: pointer; min-height: 52px; display: inline-flex; align-items: center; text-decoration: none">Check my water</button>
       </form>
@@ -136,8 +138,8 @@
     <div style="max-width: 1200px; margin: 0 auto">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 40px; margin-bottom: 36px">
         <div style="max-width: 720px">
-          <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">The Connecticut water check</div>
-          <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 0">169 towns. 169 <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">different</span> stories.</h2>
+          <div class="clear-caps eyebrow" style="font-size: 14px">The Connecticut water check</div>
+          <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 0">169 towns, 169 <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">different</span> stories.</h2>
         </div>
         <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0; max-width: 380px">About 1 in 4 people in Connecticut drink from a private well that no utility tests. Find out where your town stands.</p>
       </div>
@@ -238,56 +240,107 @@
   </section>
 
   <!-- ================= PRICING ================= -->
-  <section id="pricing" class="clear-sec" style="position: relative; padding: 100px 20px 110px">
+  <section id="pricing" class="clear-sec" style="position: relative; padding: 100px 20px 90px">
     <div style="max-width: 1200px; margin: 0 auto">
-      <div style="text-align: center; max-width: 760px; margin: 0 auto 48px">
-        <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">Systems</div>
-        <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 16px">The right system for <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">your tap.</span></h2>
-        <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0">A free test shows which one fits. The price comes after you see your water.</p>
+      <div style="text-align: center; max-width: 760px; margin: 0 auto 44px">
+        <div class="clear-caps eyebrow" style="font-size: 14px">Pricing</div>
+        <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 16px">Upfront, <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">clear</span> pricing.</h2>
+        <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0">Two packages. The price is the price, installed by a licensed Connecticut plumber. The free ten-minute test tells us which one your tap needs.</p>
       </div>
-      <div class="systems-row">
-        <div class="clear-sticker clear-card" style="background: #F3EDDC; border-radius: 26px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 14px">
-          <img class="price-art" src="assets/price-essential.png" alt="A blue sediment filter beside two whole-house tanks" width="343" height="369">
-          <div class="clear-display" style="font-size: 28px">Essential</div>
-          <div style="font-size: 15px; color: #3D564C">Whole-house sediment + carbon filter</div>
-          <p class="card-fit"><span class="clear-caps">Good if</span> the water looks rusty, gritty, or tastes like chlorine.</p>
+      <div class="systems-row systems-row-2">
+        <div class="clear-sticker clear-card price-card" style="background: #F3EDDC; border-radius: 26px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 14px">
+          <img class="price-art" src="assets/price-essential.png" alt="A whole-house tank beside the main line" width="343" height="369">
+          <div class="clear-display" style="font-size: 28px">One tank + drinking water</div>
+          <p class="price-tag clear-display"><span data-site="price-one">$3,495</span><span class="price-tag-note">installed</span></p>
+          <div style="font-size: 15px; color: #3D564C">A softener <strong>or</strong> a carbon filter at the main, plus a reverse osmosis drinking water system at the kitchen sink.</div>
+          <p class="card-fit"><span class="clear-caps">Good if</span> the water has one main problem: hardness, or taste and chlorine.</p>
           <ul style="margin: 0; padding: 16px 0 0; border-top: 2px dashed rgba(14,46,44,.25); list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 15px; font-weight: 600">
-            <li>Cuts sediment and chlorine taste</li>
-            <li>Good fit for well sediment</li>
+            <li>One tank at the main line</li>
+            <li>Reverse osmosis at the kitchen sink</li>
             <li>Licensed CT plumber install</li>
           </ul>
-          <p class="offer-chip">Free test for sediment, iron, and chlorine</p>
-          <a href="book.html" class="clear-caps clear-btn btn-paper" style="margin-top: auto; display: flex; justify-content: center; align-items: center; background: #0E2E2C; color: #F3EDDC; text-decoration: none; border-radius: var(--r-btn); padding: 14px; min-height: 52px; font-size: 16px">Test my water</a>
+          <a href="book.html#plan=one" class="clear-caps clear-btn btn-paper" style="margin-top: auto; display: flex; justify-content: center; align-items: center; background: #0E2E2C; color: #F3EDDC; text-decoration: none; border-radius: var(--r-btn); padding: 14px; min-height: 52px; font-size: 16px">Start with the free test</a>
         </div>
-        <div class="clear-sticker clear-card clear-featured" style="background: #0E2E2C; color: #F3EDDC; border-radius: 26px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 14px">
-          <img class="price-art" src="assets/price-soft.png" alt="A water softener tank beside a brine tank" width="314" height="396">
-          <span class="system-flag clear-caps">Most popular</span>
-          <div class="clear-display" style="font-size: 28px">Soft</div>
-          <div style="font-size: 15px; color: rgba(243,237,220,.85)">Whole-house water softener</div>
-          <p class="card-fit"><span class="clear-caps">Good if</span> glass spots, faucets scale up, or laundry feels stiff.</p>
+        <div class="clear-sticker clear-card clear-featured price-card" style="background: #0E2E2C; color: #F3EDDC; border-radius: 26px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 14px">
+          <img class="price-art" src="assets/price-complete.png" alt="A softener and a carbon filter together with a drinking water system" width="373" height="347">
+          <span class="system-flag clear-caps">Most complete</span>
+          <div class="clear-display" style="font-size: 28px">Whole home</div>
+          <p class="price-tag clear-display"><span data-site="price-whole">$4,795</span><span class="price-tag-note">installed</span></p>
+          <div style="font-size: 15px; color: rgba(243,237,220,.85)">A softener <strong>and</strong> a carbon filter at the main, plus the reverse osmosis drinking water system.</div>
+          <p class="card-fit"><span class="clear-caps">Good if</span> you have spots and scale <em>and</em> taste, chlorine or staining.</p>
           <ul style="margin: 0; padding: 16px 0 0; border-top: 2px dashed rgba(243,237,220,.3); list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 15px; font-weight: 600">
-            <li>Stops scale on fixtures and heaters</li>
-            <li>Softer skin, hair and laundry</li>
+            <li>Softener and carbon filter at the main</li>
+            <li>Reverse osmosis at the kitchen sink</li>
             <li>Licensed CT plumber install</li>
           </ul>
-          <p class="offer-chip">Free hardness test before a softener</p>
-          <a href="book.html" class="clear-caps clear-btn btn-butter" style="margin-top: auto; display: flex; justify-content: center; align-items: center; background: var(--ink); color: #fff; text-decoration: none; border-radius: var(--r-btn); padding: 14px; min-height: 52px; font-size: 16px">Test my water</a>
-        </div>
-        <div class="clear-sticker clear-card" style="background: #F3EDDC; border-radius: 26px; padding: 18px 18px 28px; display: flex; flex-direction: column; gap: 14px">
-          <img class="price-art" src="assets/price-complete.png" alt="Filters, a softener, and a brine tank together" width="373" height="347">
-          <div class="clear-display" style="font-size: 28px">Complete</div>
-          <div style="font-size: 15px; color: #3D564C">Softener + reverse osmosis at the kitchen tap</div>
-          <p class="card-fit"><span class="clear-caps">Good if</span> you want soft water through the house and drinking water at the sink.</p>
-          <ul style="margin: 0; padding: 16px 0 0; border-top: 2px dashed rgba(14,46,44,.25); list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 15px; font-weight: 600">
-            <li>Everything in Soft</li>
-            <li>RO drinking water at the sink</li>
-            <li>Licensed CT plumber install</li>
-          </ul>
-          <p class="offer-chip">Free test of the tap, then a sink filter only if the water needs it</p>
-          <a href="book.html" class="clear-caps clear-btn btn-paper" style="margin-top: auto; display: flex; justify-content: center; align-items: center; background: #0E2E2C; color: #F3EDDC; text-decoration: none; border-radius: var(--r-btn); padding: 14px; min-height: 52px; font-size: 16px">Test my water</a>
+          <a href="book.html#plan=whole" class="clear-caps clear-btn btn-butter" style="margin-top: auto; display: flex; justify-content: center; align-items: center; background: var(--ink); color: #fff; text-decoration: none; border-radius: var(--r-btn); padding: 14px; min-height: 52px; font-size: 16px">Book my free test</a>
         </div>
       </div>
-      <p style="text-align: center; font-size: 13px; color: #5A6E64; margin: 28px 0 0">You can cancel any in-home agreement until midnight of the third business day.</p>
+      <div class="offer-terms">
+        <div class="offer-terms-col">
+          <p class="clear-caps offer-terms-label">Included with every system</p>
+          <ul class="offer-list">
+            <li>The reverse osmosis drinking water system</li>
+            <li>A spare filter set</li>
+            <li>Fridge and ice maker hookup where the fridge is within reach</li>
+          </ul>
+        </div>
+        <div class="offer-terms-col">
+          <p class="clear-caps offer-terms-label">Our guarantee</p>
+          <p class="offer-guarantee clear-display">90 days.</p>
+          <p class="offer-text">Not happy, we take it out and refund you.</p>
+        </div>
+        <div class="offer-terms-col">
+          <p class="clear-caps offer-terms-label">Terms</p>
+          <p class="offer-text"><span data-site="deposit">$500</span> deposit at signing, balance due on install. You can cancel any in-home agreement until midnight of the third business day.</p>
+          <p class="offer-deadline"><span class="clear-caps">Sign by <span data-site="deadline">December 24</span></span> to lock this price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT WE INSTALL ================= -->
+  <section id="equipment" class="clear-sec" style="position: relative; padding: 40px 20px 100px">
+    <div style="max-width: 1200px; margin: 0 auto">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto 40px">
+        <div class="clear-caps eyebrow" style="font-size: 14px">What we install</div>
+        <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 16px">Equipment we <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">stand behind.</span></h2>
+        <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0">Four pieces, chosen because our plumbers can service every one of them. Nothing proprietary, nothing you can’t get a filter for.</p>
+      </div>
+      <div class="gear-grid">
+        <article class="gear-card clear-sticker">
+          <div class="gear-photo gear-photo-empty" data-product="fleck-5600sxt"><span class="clear-caps">Softener</span></div>
+          <h3 class="clear-display">Fleck 5600SXT softener</h3>
+          <p>Takes the calcium and magnesium out at the main line, so spots, scale and dry skin stop at every faucet.</p>
+        </article>
+        <article class="gear-card clear-sticker">
+          <div class="gear-photo gear-photo-empty" data-product="clack-catalytic-carbon"><span class="clear-caps">Carbon filter</span></div>
+          <h3 class="clear-display">Clack catalytic carbon filter</h3>
+          <p>A tank of catalytic carbon at the main that takes out chlorine, chloramine and the tastes and smells that come with them.</p>
+          <p class="gear-cert">Clack states the WS1 valve is certified to NSF/ANSI 44, 61 and 372 and the carbon media to NSF/ANSI 61.<sup><a href="sources.html#source-11" aria-label="Source 11">11</a></sup></p>
+        </article>
+        <article class="gear-card clear-sticker">
+          <div class="gear-photo gear-photo-empty" data-product="aquasana-smartflow-ro"><span class="clear-caps">Drinking water</span></div>
+          <h3 class="clear-display">Aquasana SmartFlow reverse osmosis</h3>
+          <p>Under the kitchen sink. A fine membrane for the water you drink and cook with; the stage that handles PFAS, lead, nitrates and arsenic at the glass.</p>
+          <p class="gear-cert">The Aquasana SmartFlow RO is certified to NSF/ANSI 42, 53, 58 and 401 by the Water Quality Association.<sup><a href="sources.html#source-10" aria-label="Source 10">10</a></sup></p>
+        </article>
+        <article class="gear-card clear-sticker">
+          <div class="gear-photo gear-photo-empty" data-product="big-blue-sediment"><span class="clear-caps">Sediment</span></div>
+          <h3 class="clear-display">Big Blue sediment filter</h3>
+          <p>The first stop. Catches sand, rust and grit before they reach the tanks, the fixtures or the water heater.</p>
+        </article>
+      </div>
+      <p class="gear-creds">Installed by licensed Connecticut plumbers. <span data-site="legal">Sunday Water Co. is a d/b/a of Liska Capital LLC.</span> Connecticut Home Improvement Contractor <span data-site="hic">HIC.0707727</span>. Insured.</p>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS (hidden until there are real ones; see README) ================= -->
+  <section id="reviews" class="clear-sec" hidden data-reviews="0" style="position: relative; padding: 0 20px 100px">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center">
+      <div class="clear-caps eyebrow" style="font-size: 14px">From Connecticut homes</div>
+      <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 28px">What <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">neighbors</span> say.</h2>
+      <div class="reviews-grid" id="reviewsList"></div>
     </div>
   </section>
 
@@ -295,17 +348,17 @@
   <section id="book" class="clear-sec" style="position: relative; padding: 40px 20px 48px">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start">
       <div style="flex: 1 1 340px; min-width: 0; padding-top: 8px">
-        <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">Free in-home water test</div>
-        <h2 class="clear-display" style="font-size: clamp(38px, 5.2vw, 72px); margin: 12px 0 18px">Test first. <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">Decide later.</span></h2>
+        <div class="clear-caps eyebrow" style="font-size: 14px">Free in-home water test</div>
+        <h2 class="clear-display" style="font-size: clamp(38px, 5.2vw, 72px); margin: 12px 0 18px">Test first, then <span class="clear-script" style="color: #3E8F74; font-size: 1.15em">decide.</span></h2>
         <p style="font-size: 18px; line-height: 1.5; color: #3D564C; margin: 0 0 30px">A local technician tests your tap, walks you through the results, and leaves. No pressure, no obligation.</p>
         <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 17px; font-weight: 700">
           <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">1</span>Pick a time that works</li>
-          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">2</span>We test hardness, iron, chlorine and more</li>
+          <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">2</span>Ten minutes: we test hardness, iron, chlorine and more</li>
           <li style="display: flex; gap: 14px; align-items: center"><span class="clear-display" style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); border: 2px solid #0E2E2C; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex: 0 0 auto; box-shadow: var(--shadow)">3</span>You get a written report to keep</li>
         </ol>
       </div>
       <div class="clear-sticker clear-formcard" style="flex: 1 1 460px; min-width: 0; background: #F3EDDC; border-radius: 28px; padding: 32px; box-shadow: var(--shadow)">
-        <!-- TODO: connect to your CRM / email (see README). Right now submit only shows the confirmation. -->
+        <!-- Submit sends the lead through leads.js (Google Form -> "Website Leads" sheet + email alert), then shows the confirmation. -->
         <form id="bookForm" style="display: flex; flex-direction: column; gap: 18px">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
             <div><label for="fName" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Full name</label><input id="fName" name="name" class="clear-field" type="text" autocomplete="name" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>
@@ -324,9 +377,8 @@
           <fieldset style="border: 0; padding: 0; margin: 0">
             <legend class="clear-caps" style="font-size: 13px; margin-bottom: 9px">What are you curious about?</legend>
             <div id="interests" style="display: flex; flex-wrap: wrap; gap: 8px">
-              <button type="button" class="chip clear-btn" aria-pressed="false">Water softener</button>
-              <button type="button" class="chip clear-btn" aria-pressed="false">Drinking water (RO)</button>
-              <button type="button" class="chip clear-btn" aria-pressed="false">Whole-house filter</button>
+              <button type="button" class="chip clear-btn" aria-pressed="false">One tank + drinking water</button>
+              <button type="button" class="chip clear-btn" aria-pressed="false">Whole home</button>
               <button type="button" class="chip clear-btn" aria-pressed="false">Not sure yet</button>
             </div>
           </fieldset>
@@ -355,28 +407,28 @@
   <!-- ================= FAQ ================= -->
   <section id="faq" class="clear-sec" style="position: relative; padding: 48px 20px 90px">
     <div style="max-width: 860px; margin: 0 auto; text-align: center">
-      <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">FAQ</div>
+      <div class="clear-caps eyebrow" style="font-size: 14px">FAQ</div>
       <h2 class="clear-display" style="font-size: clamp(38px, 5.6vw, 78px); margin: 12px 0 28px">Straight answers.</h2>
       <div class="faq-list" style="text-align: left">
         <details class="faq-item clear-sticker">
           <summary>What is the difference between whole home filtration and reverse osmosis?</summary>
-          <p>Whole-home filtration, like Essential, treats every faucet. It catches sediment and takes out chlorine taste. Reverse osmosis is a fine membrane at the kitchen tap for drinking and cooking water. Complete puts a softener on the whole house and reverse osmosis at that sink.</p>
+          <p>Whole-home filtration treats every faucet: the carbon tank at the main takes out chlorine taste, the softener takes out hardness. Reverse osmosis is a fine membrane at the kitchen sink for drinking and cooking water, and it comes with both of our packages.</p>
         </details>
         <details class="faq-item clear-sticker">
           <summary>Do I need a water softener system?</summary>
-          <p>Spots on glass, scale on faucets, and stiff laundry are the usual signs of hard water. Soft swaps out the calcium and magnesium behind that. The free test measures hardness before you decide.</p>
+          <p>Spots on glass, scale on faucets, and stiff laundry are the usual signs of hard water. The softener swaps out the calcium and magnesium behind that. The free ten-minute test measures hardness before anything is ordered.</p>
         </details>
         <details class="faq-item clear-sticker">
           <summary>Can you treat both well water and city water?</summary>
-          <p>Yes. Essential, Soft, and Complete are installed on private wells and on public water. A well is tested by the homeowner. City water can still taste like chlorine, and a utility report is a different thing from your kitchen tap. The free test shows which system fits.</p>
+          <p>Yes. Both packages are installed on private wells and on public water. A well is tested by the homeowner. City water can still taste like chlorine, and a utility report is a different thing from your kitchen tap. The free test shows which package fits.</p>
         </details>
         <details class="faq-item clear-sticker">
           <summary>What does a carbon filtration system help with?</summary>
-          <p>Carbon improves taste and smell at every faucet. It takes out chlorine, chloramine, and odors. Essential pairs that carbon with a sediment filter, so grit is caught first.</p>
+          <p>Carbon improves taste and smell at every faucet. It takes out chlorine, chloramine, and odors. A sediment filter sits in front of it, so grit is caught first.</p>
         </details>
         <details class="faq-item clear-sticker">
           <summary>How do I know which water treatment system is right for my home?</summary>
-          <p>Start with the free test. Essential fits rusty, gritty, or chlorine-tasting water. Soft fits spots, scale, and stiff laundry. Complete fits a home that wants soft water through the house and drinking water at the sink.</p>
+          <p>Start with the free test. One problem at the tap, hardness or taste, is the one-tank package at $3,495. Both problems together is the whole-home package at $4,795. Either way the drinking water system at the kitchen sink is included, and the price is the price.</p>
         </details>
       </div>
     </div>
@@ -425,17 +477,23 @@
           <div style="color: #F3EDDC; font-size: 13px">Explore</div>
           <a href="#map" class="clear-navlink" style="text-decoration: none">Water map</a>
           <a href="#filtration" class="clear-navlink" style="text-decoration: none">Filtration</a>
-          <a href="#pricing" class="clear-navlink" style="text-decoration: none">Systems</a>
+          <a href="#pricing" class="clear-navlink" style="text-decoration: none">Pricing</a>
+          <a href="#equipment" class="clear-navlink" style="text-decoration: none">What we install</a>
           <a href="#faq" class="clear-navlink" style="text-decoration: none">FAQ</a>
           <a href="about.html" class="clear-navlink" style="text-decoration: none">About</a>
           <a href="sources.html" class="clear-navlink" style="text-decoration: none">Sources</a>
+          <a href="towns/cromwell.html" class="clear-navlink" style="text-decoration: none">Cromwell</a>
+          <a href="towns/berlin.html" class="clear-navlink" style="text-decoration: none">Berlin</a>
+          <a href="towns/newington.html" class="clear-navlink" style="text-decoration: none">Newington</a>
+          <a href="towns/wethersfield.html" class="clear-navlink" style="text-decoration: none">Wethersfield</a>
           <a href="book.html" class="clear-navlink" style="text-decoration: none">Test my water</a>
         </div>
         <div style="flex: 0 1 280px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: rgba(243,237,220,.9)">
           <div class="clear-caps" style="color: #F3EDDC; font-size: 13px">Contact</div>
           <a href="tel:+14752414486" class="clear-navlink" style="text-decoration: none; color: inherit">475-241-4486</a>
-          <span>[Email]</span>
-          <span>CT Home Improvement Contractor HIC.[0000000]</span>
+          <a href="mailto:garrett@sundaywaterct.com" class="clear-navlink" style="text-decoration: none; color: inherit">garrett@sundaywaterct.com</a>
+          <span>Connecticut Home Improvement Contractor <span data-site="hic">HIC.0707727</span></span>
+          <span style="font-size: 13px; color: rgba(243,237,220,.7)" data-site="legal">Sunday Water Co. is a d/b/a of Liska Capital LLC.</span>
         </div>
       </div>
       <div style="margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(243,237,220,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: rgba(243,237,220,.7)">
