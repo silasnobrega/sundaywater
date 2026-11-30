@@ -6,3 +6,7 @@ assets/drop/src/
 
 # private business documents, never committed
 *.pdf
+
+# taste-skill scratch
+.taste-skill/
+shots/
