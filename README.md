@@ -66,7 +66,7 @@ flowchart TD
   S & P & F & V & FS & ST --> B[Building your plan] --> C[Phone + email] --> RES["Result written for the archetype → plan card → book.html prefilled"]
 ```
 
-**Archetypes and leans:** `scrutinizer` → test first · `protector` → kitchen-tap RO · `fixer` → Soft · `investigator` → test first (a measurement, not a pitch) · `freshstart` → test first (a baseline) · `standard` → Essential. Branch answers carry tags (`hard`, `health`, `taste`, `sed`, `well`, `rent`, `softener`, …) that can override the lean; renters always get the kitchen tap. The rules are `recommend()` in `quiz.js`.
+**Packages (the only two results):** `one` — One tank + drinking water, $3,495 (a softener *or* a carbon filter at the main, plus reverse osmosis at the kitchen sink) · `whole` — Whole home, $4,795 (softener *and* carbon, plus RO). Hardness tags want the softener; taste/chlorine/iron tags want carbon; both together is Whole home; renters get One tank with a landlord note. The rules are `recommend()` in `quiz.js`; prices, included items and terms live in `quiz_map.json` (`plans`, `included`, `terms`).
 
 **Entry points:** hero address bar on the home page, the "Find my system" buttons, a phone-only sticky bar that slides up once the hero scrolls away, and on phones a bottom-sheet invitation that appears once per visit (after 6 seconds or once the hero scrolls away) and can be dismissed. Phones see the normal home page; nobody is forced into the funnel. Deep links: `start.html#address=...`, `start.html#town=Guilford`, `start.html#source=well`, add `&restart=1` to clear a saved session. Hashes, not `?query=`, because Vercel's `cleanUrls` redirect drops a query string.
 
@@ -87,6 +87,15 @@ The filtration section is a layered, scroll-driven scene on a `<canvas>`: a cuta
 
 Beat map: 0–0.25 Sediment (rust caught at tank 1) · 0.25–0.50 Carbon (chlorine absorbed at tank 2) · 0.50–0.75 Softener (scale caught, dropped in the brine tank) · 0.75–1.00 RO (dissolved solids stopped at the membrane; glass fills; Drip celebrates). Phones fit the plate's height and pan with Drip. Reduced-motion and headless capture get the final scene.
 
+## The offer, the facts, the pages
+
+- **Business facts live in `site-config.js`** (phone, email, HIC.0707727, d/b/a line, prices, deposit, deadline). Every page loads it and fills `data-site="…"` elements and `tel:`/`mailto:` links. After editing it, run `node tools/sync-site.mjs` so the static HTML matches for crawlers.
+- **Two packages:** One tank + drinking water $3,495 · Whole home $4,795. Included with every system: the RO drinking water system, a spare filter set, fridge/ice maker hookup where the fridge is within reach. 90-day guarantee. $500 deposit at signing, balance on install, 3-business-day cancellation. Sign by December 24 to lock the price. Do not mention financing or per-home PFAS results.
+- **Equipment** (`#equipment` on the home page): Fleck 5600SXT softener, Clack catalytic carbon filter, Aquasana SmartFlow RO, Big Blue sediment filter. Product photos go in `assets/products/` as `fleck-5600sxt`, `clack-catalytic-carbon`, `aquasana-smartflow-ro`, `big-blue-sediment` (.jpg/.png/.webp); cards show a placeholder until a file exists. Certifications stated on the site are only those confirmed in `sources.html` (10–12).
+- **Town pages** (`towns/*.html`) are generated: `node tools/build-towns.mjs` reads `clear-water-report/data` and writes Cromwell, Berlin, Newington, Wethersfield. Edit the generator, not the pages.
+- **Reviews** (`#reviews` on the home page) stay `hidden` until real reviews exist. To show them, add review cards to `#reviewsList` and remove the `hidden` attribute. No sample testimonials.
+- **Booking form** offers "Book the free test" or "Call me with a price". Leads go through `leads.js` to the Google Form (one email to the form owner; others can auto-forward). Photo uploads are not possible with a Google Form backend.
+
 ## Brand
 
 See `DESIGN.md` for the full brief.
@@ -100,11 +109,7 @@ See `DESIGN.md` for the full brief.
 
 Search the project for `[` to find every placeholder:
 
-- `[Phone]` — nav, mobile menu, footer (make the nav one a `tel:` link)
-- `[Email]` — footer
-- `$[X,XXX]` and `$[XX]/mo` — the three plan prices
-- `[Financing terms…]` — lender disclosure under pricing
-- `HIC.[0000000]` — your CT Home Improvement Contractor registration number (CT requires it on advertising)
+- Phone, email, HIC, prices and the deadline: edit `site-config.js`, then run `node tools/sync-site.mjs` to write them into the HTML.
 
 ## Next steps (good prompts to give Cursor)
 
