@@ -177,7 +177,7 @@
     data.append('preferred_time', slot ? slot.textContent : '');
 
     if (data.get('_honey')) { form.hidden = true; booked.hidden = false; return; }
-    var payload = { _subject: 'New free test request: ' + (data.get('name') || '') + ' (' + (data.get('town') || 'town not given') + ')', _template: 'table', _captcha: 'false', Source: 'Booking page', Page: location.href };
+    var payload = { access_key: '832dee19-4fe1-44d8-bb6c-5fd0d8817cf2', from_name: 'Sunday Water website', botcheck: false, subject: 'New free test request: ' + (data.get('name') || '') + ' (' + (data.get('town') || 'town not given') + ')', Source: 'Booking page', Page: location.href };
     data.forEach(function (v, k) { if (k !== '_honey') payload[k] = v; });
     var btn = form.querySelector('[type=submit]');
     var label = btn ? btn.textContent : '';
@@ -185,12 +185,12 @@
     var err = $('bookErr');
     if (!err) { err = document.createElement('p'); err.id = 'bookErr'; err.setAttribute('role', 'alert'); err.style.cssText = 'color:#a4371f;font-weight:600;margin-top:12px'; (btn ? btn.parentNode : form).appendChild(err); }
     err.textContent = '';
-    fetch('https://formsubmit.co/ajax/silas@sundaywaterct.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.ok ? r.json() : { success: 'false' }; })
-      .catch(function () { return { success: 'false' }; })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+      .catch(function () { return { success: false }; })
       .then(function (j) {
         if (btn) { btn.disabled = false; btn.textContent = label; }
-        if (String(j.success) !== 'true') { err.innerHTML = 'We couldn\'t send that just now. Please call or text <a href="tel:+14752414486">475-241-4486</a> and we\'ll book you right away.'; return; }
+        if (j.success !== true) { err.innerHTML = 'We couldn\'t send that just now. Please call or text <a href="tel:+14752414486">475-241-4486</a> and we\'ll book you right away.'; return; }
         $('bookedSummary').textContent = 'Water test in ' + (data.get('town') || 'your town') +
           (slot ? ', ' + slot.textContent.toLowerCase() : '') + ". We'll call or text you to confirm.";
         form.hidden = true;
