@@ -1,154 +1,184 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About — Sunday Water Co.</title>
-  <meta name="description" content="Sunday makes water treatment straightforward for Connecticut homeowners. 10% of annual profits goes toward clean drinking water for communities in need, beginning in Africa.">
-  <style>
-    .about-copy { max-width: 740px; margin: 0 auto; }
-    .about-copy p { font-size: 18px; line-height: 1.6; color: #3D564C; margin: 0 0 16px; }
-    .about-copy h2 { font-size: clamp(28px, 4vw, 44px); margin: 40px 0 14px; }
-    .about-copy strong { color: #0E2E2C; font-weight: 800; }
-    .about-sign { color: #0E2E2C; font-weight: 800; margin-top: 8px; }
-    .about-lines { list-style: none; margin: 0 0 16px; padding: 0; }
-    .about-lines li { color: #0E2E2C; font-size: 18px; line-height: 1.4; font-weight: 700; margin: 0 0 8px; }
-    .about-copy sup { font-size: .6em; line-height: 0; vertical-align: super; }
-    .about-copy sup a { color: #3E8F74; text-decoration: none; font-weight: 700; }
-    .pfas-list { margin: 8px 0 24px; padding: 0; border-top: 1.5px solid #0E2E2C; }
-    .pfas-list > div { display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 6px 24px; padding: 16px 0; border-bottom: 1.5px solid #0E2E2C; }
-    .pfas-list dt { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: .02em; font-size: 24px; line-height: 1; color: #0E2E2C; }
-    .pfas-list dt span { display: block; font: 500 13px/1.3 'Archivo', sans-serif; font-stretch: 100%; text-transform: none; letter-spacing: 0; color: #5A6E64; margin-top: 6px; }
-    .pfas-list dd { margin: 0; font-size: 16px; line-height: 1.5; color: #3D564C; }
-    .pfas-list dd em { font-style: normal; font-weight: 700; color: #B6432F; }
-    @media (max-width: 600px) { .pfas-list > div { grid-template-columns: 1fr; gap: 6px; } }
-    .about-purpose-break { display: none; }
-    @media (max-width: 720px) {
-      .about-purpose-break { display: inline; }
-    }
-  </style>
-  <meta name="theme-color" content="#0E2E2C">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playball&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/favicon.png?v=4" type="image/png">
-  <link rel="apple-touch-icon" href="assets/favicon.png?v=4">
-  <link rel="stylesheet" href="styles.css?v=97">
-  <script src="app.js?v=35" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Sunday Water Co. | Connecticut Water Treatment</title>
+<meta name="description" content="Why we started Sunday Water Co.: honest answers about Connecticut water, forever chemicals in plain English, and a company built to serve.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.sundaywaterct.com/about">
+<meta name="theme-color" content="#4a7c6c">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunday Water Co.">
+<meta property="og:title" content="About Sunday Water Co. | Connecticut Water Treatment">
+<meta property="og:description" content="Why we started Sunday Water Co.: honest answers about Connecticut water, forever chemicals in plain English, and a company built to serve.">
+<meta property="og:url" content="https://www.sundaywaterct.com/about">
+<meta property="og:image" content="https://www.sundaywaterct.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>.ahero{background:radial-gradient(900px 420px at 90% 0%,#2f5a4e 0%,transparent 60%),var(--navy);color:#fff;padding:140px max(4vw,16px) clamp(48px,6vw,88px)}
+.ah-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ah-kick{color:var(--mint);font-weight:700;margin-bottom:12px}
+.ahero h1{font-size:clamp(40px,5.6vw,72px);color:#fff;margin-bottom:22px}
+.ah-copy p{color:#dcebe5;font-size:18px;max-width:58ch;margin-top:14px}
+.ah-pic{margin:0;position:relative}
+.ah-pic img{width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ah-pic figcaption{font-size:14px;color:#b9d1c8;margin-top:10px;text-align:center}
+.prose{max-width:760px}
+.prose p{font-size:18px;color:var(--soft);margin-top:16px}
+.prose h2{margin-bottom:6px}
+.pull{font-size:28px!important;font-weight:800;color:var(--ink)!important;letter-spacing:-.02em}
+.prose sup a,.lede sup a{color:var(--blue);text-decoration:none;font-weight:700;font-size:12px}
+.pfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.pf{background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line)}
+.pf h3{font-size:26px}
+.pf-use{font-size:14px;font-weight:600;color:var(--blue);margin:6px 0 10px}
+.pf p{font-size:15px;color:var(--soft)}
+.pf-st{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px!important;font-weight:600;color:var(--ink)!important}
+.pf-end{margin-top:28px;font-size:18px;color:var(--ink);max-width:70ch;font-weight:500}
+.nos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px}
+.nos div{border:1px solid var(--line);border-radius:20px;padding:24px}
+.nos .ico{margin-bottom:16px}
+.nos b{display:block;font-size:19px}
+.nos p{color:var(--soft);font-size:15px;margin-top:6px}
+.mw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.mw p{color:#e6f2ed;font-size:17px;margin-top:14px;max-width:62ch}
+.give{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:30px}
+.give b{display:block;font-size:clamp(64px,8vw,96px);line-height:1;letter-spacing:-.05em}
+.give p{margin-top:12px!important;font-size:17px}
+.sig{font-weight:700;color:var(--ink)!important}
+.acta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.acta .row{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.ah-grid,.mw{grid-template-columns:minmax(0,1fr)}.ah-pic img{max-height:420px}.pfgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.nos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ahero{padding-top:116px}.pfgrid{grid-template-columns:minmax(0,1fr)}.prose p{font-size:17px}.acta .row,.acta .btn{width:100%}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
-<body>
-
-  <div class="utility-bar clear-caps">
-    <p>Community driven<span class="utility-extra"><span class="utility-dot" aria-hidden="true">·</span>Connecticut</span><span class="utility-extra"><span class="utility-dot" aria-hidden="true">·</span>Free in-home water test</span></p>
-    <a href="tel:+14752414486">475-241-4486</a>
-  </div>
-
-  <header style="position: relative; z-index: 20; background: #0E2E2C; color: #F3EDDC">
-    <nav aria-label="Main" style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px">
-      <a href="index.html" class="sunday-mark" aria-label="Sunday Water Co."><img src="assets/sunday-wordmark.png?v=2" alt="" width="141" height="64"></a>
-      <div style="display: flex; align-items: center; gap: 10px">
-        <div class="clear-navlinks clear-caps" style="display: flex; align-items: center; gap: 26px; font-size: 16px; margin-right: 10px">
-          <a href="index.html#map" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Water map</a>
-          <a href="index.html#filtration" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Filtration</a>
-          <a href="index.html#pricing" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Systems</a>
-          <a href="about.html" class="clear-navlink" aria-current="page" style="text-decoration: none; color: #fff; min-height: 44px; display: inline-flex; align-items: center">About</a>
-        </div>
-        <a href="book.html" class="clear-caps clear-btn btn-butter clear-navbook" style="text-decoration: none; background: var(--ink); color: #fff; padding: 0 22px; border-radius: var(--r-btn); min-height: 44px; display: inline-flex; align-items: center; font-size: 16px">Test my water</a>
-        <button type="button" id="menuBtn" class="clear-menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu" style="width: 48px; height: 48px; border: 2px solid #0E2E2C; border-radius: var(--r-btn); background: #F3EDDC; color: #0E2E2C; cursor: pointer; padding: 0; box-shadow: var(--shadow)">
-          <svg id="iconOpen" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12M3 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <svg id="iconClose" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" hidden><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-      </div>
+<body class="sub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="chk" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#4a7c6c"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5C16 8 19 11.5 19 15a7 7 0 0 1-14 0c0-3.5 3-7 7-12.5z" fill="none" stroke="#4a7c6c" stroke-width="2"/><path d="M9 15.5a3 3 0 0 0 3 3" stroke="#4a7c6c" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.8-4.3l-2.8 2.8-3-.7-.7-3z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h6M9 15h6M9 7h3" stroke="#4a7c6c" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5M5.5 9v11h13V9" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><path d="M12 11.5c1.8 2.4 2.8 3.8 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1.2 1-2.6 2.8-5z" fill="#4a7c6c"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12.5V3.5h9l9 9-9 9z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.8" fill="#4a7c6c"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path d="M5 3.5h4l1.5 4.5-2.3 1.5a11 11 0 0 0 6.3 6.3l1.5-2.3 4.5 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <linearGradient id="tankG" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3f0eb"/><stop offset="1" stop-color="#b5cfc5"/></linearGradient>
+    <linearGradient id="softG" x1="0" x2="1"><stop offset="0" stop-color="#3f6e60"/><stop offset=".6" stop-color="#2c5246"/><stop offset="1" stop-color="#1f3d35"/></linearGradient>
+  </defs>
+</svg>
+<header class="fnav">
+  <div class="nbar">
+    <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mpanel"><span></span><span></span></button>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html#systems">Systems</a><a href="index.html#ct">Town water</a><a href="index.html#why">Why Sunday</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a>
     </nav>
-    <div id="menu" class="clear-menusheet clear-sticker clear-caps" hidden style="position: absolute; left: 16px; right: 16px; top: calc(100% + 10px); background: #F3EDDC; color: #0E2E2C; border-radius: 22px; padding: 10px; gap: 4px; font-size: 20px">
-      <a href="start.html" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water check</a>
-      <a href="index.html#map" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water map</a>
-      <a href="index.html#filtration" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Filtration</a>
-      <a href="index.html#pricing" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Systems</a>
-      <a href="about.html" aria-current="page" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px; background: var(--ink); color: #fff">About</a>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 4px 4px">
-        <a href="book.html" style="flex: 1 1 140px; text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: 999px; min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 16px">Test my water</a>
-        <div class="menu-actions" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 4px 4px">
-        <a href="start.html" class="clear-caps btn-butter" style="text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: var(--r-btn); min-height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 1.5px solid var(--ink)">Find my system &rarr;</a>
-        <a href="book.html" class="clear-caps" style="text-decoration: none; background: #F3EDDC; color: #0E2E2C; border-radius: var(--r-btn); min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 1.5px solid var(--ink)">Book the free test</a>
-        <a href="tel:+14752414486" class="clear-caps" style="text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: var(--r-btn); min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 1.5px solid var(--ink)">Call 475-241-4486</a>
-      </div>
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Sunday Water Co. logo" width="104" height="48"></a>
+    <div class="hright">
+      <span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Connecticut</span>
+      <a class="phone" href="tel:+14752414486" aria-label="Call 475-241-4486"><svg width="18" height="18"><use href="#tel"/></svg><span>475-241-4486</span></a>
+      <a class="btn" href="index.html#water-plan">Get a free test</a>
     </div>
+  </div>
+  <div class="mpanel" id="mpanel" hidden>
+    <a href="index.html#systems">Systems</a><a href="index.html#test">Water test</a><a href="index.html#how">How it works</a><a href="index.html#why">Why Sunday</a><a href="index.html#ct">Town water</a><a href="index.html#faq">FAQ</a><a href="about.html">About</a>
+    <a href="tel:+14752414486" class="mtel"><svg width="18" height="18"><use href="#tel"/></svg>475-241-4486</a>
+    <span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Serving Connecticut</span>
+  </div>
+</header>
+<main id="top">
+<section class="ahero">
+  <div class="wrap ah-grid">
+    <div class="ah-copy">
+      <p class="ah-kick">About Sunday</p>
+      <h1>Clean water shouldn't be complicated.</h1>
+      <p>Sunday started with a simple frustration: why should homeowners have to wonder if the water from their own faucets is safe to drink?</p>
+      <p>As a Connecticut resident, I've felt that myself. You fill a glass and wonder what's in it. Is it safe? Should I filter it? What system do I even need?</p>
+      <p>Between confusing water reports, endless products, technical words and expensive systems, it's hard to know who to trust. I started Sunday because I believe there's a better way.</p>
     </div>
-  </header>
-
-  <main>
-    <section class="clear-sec" style="position: relative; padding: 64px 20px 40px">
-      <div class="about-copy">
-        <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">About Sunday</div>
-        <h1 class="clear-display" style="font-size: clamp(36px, 5vw, 68px); margin: 12px 0 22px">Clean water shouldn't be complicated.</h1>
-        <p>Sunday started with a simple frustration: why should homeowners have to question whether the water coming out of their own faucets is safe to drink?</p>
-        <p>As a Connecticut resident, I've experienced that uncertainty myself. You turn on the tap, fill a glass, and wonder what's actually in it. Is it safe? Should I be filtering it? What kind of system do I even need?</p>
-        <p>And when you start looking for answers, things only seem to get more complicated.</p>
-        <p>Between confusing water quality reports, countless filtration products, technical terminology, and expensive systems, it's difficult to know who to trust or where to begin.</p>
-        <p>I started Sunday because I believe there should be a better way.</p>
-
-        <h2 class="clear-display">Why we do this</h2>
-        <p>Honestly, we got into this because of what we learned about the <strong>rules</strong>, not the water.</p>
-        <p>Our drinking water standards are mostly from the seventies and nineties. In 2024 the EPA finally admitted that forever chemicals (PFAS) are in the tap water of close to <strong>200 million Americans</strong> and set the first legal limits for six of them<sup><a href="sources.html#source-4" aria-label="Source 4">4</a>,<a href="sources.html#source-6" aria-label="Source 6">6</a></sup>. Then it gave utilities until <strong>2029</strong> to fix it.</p>
-        <p>Then it pushed that to <strong>2031</strong>, and took four of the six chemicals off the list entirely<sup><a href="sources.html#source-7" aria-label="Source 7">7</a></sup>.</p>
-        <p>So nobody is coming to fix it at the plant any time soon. <strong>The only place you can actually control what’s in your water is your own tap</strong>, and most people don’t know that.</p>
-        <p>That’s why we do this.</p>
-
-        <h2 class="clear-display">Forever chemicals, in plain English</h2>
-        <p>PFAS are man-made chemicals used since the 1940s in non-stick pans, waterproof coatings, firefighting foam and food packaging. They don’t break down, so they build up in water, soil and people. These are the six the EPA set out to limit in 2024, and what each has been linked to<sup><a href="sources.html#source-8" aria-label="Source 8">8</a>,<a href="sources.html#source-9" aria-label="Source 9">9</a></sup>:</p>
-        <dl class="pfas-list">
-          <div><dt>PFOA <span>Teflon, stain-proof fabric</span></dt><dd>Kidney and testicular cancer, high cholesterol, liver damage, weaker response to vaccines, high blood pressure in pregnancy, lower birth weight. Classified as carcinogenic to humans in 2023.</dd></div>
-          <div><dt>PFOS <span>Scotchgard, firefighting foam</span></dt><dd>Weakened immune system, high cholesterol, liver and thyroid effects, lower birth weight. Classified as possibly carcinogenic in 2023.</dd></div>
-          <div><dt>PFHxS <span>Firefighting foam, carpets</span></dt><dd>Thyroid disruption, liver effects, weakened immune response. <em>Dropped from the federal limits.</em></dd></div>
-          <div><dt>PFNA <span>Food packaging, textiles</span></dt><dd>Lower birth weight and developmental effects, liver damage, higher cholesterol, immune effects. <em>Dropped from the federal limits.</em></dd></div>
-          <div><dt>GenX (HFPO-DA) <span>The “safer” replacement for PFOA</span></dt><dd>Liver and kidney damage, immune and developmental effects in animal studies. <em>Dropped from the federal limits.</em></dd></div>
-          <div><dt>PFBS <span>Replacement for PFOS</span></dt><dd>Thyroid, kidney and reproductive effects in animal studies. <em>Dropped from the federal limits.</em></dd></div>
-        </dl>
-        <p>You can’t see, taste or smell any of them. A utility report tells you what left the plant. A test at your sink tells you what you’re drinking. And reverse osmosis at the kitchen tap is the stage that takes them out.</p>
-
-        <h2 class="clear-display">A simpler approach to clean water</h2>
-        <p>My goal was to build a company that makes water treatment straightforward, affordable, and accessible to everyday homeowners.</p>
-        <ul class="about-lines">
-          <li>No confusing explanations.</li>
-          <li>No unnecessary equipment.</li>
-          <li>No high-pressure sales tactics.</li>
-        </ul>
-        <p>Just honest answers, easy-to-understand solutions, and quality systems installed by professionals who care about doing the job right.</p>
-        <p>Whether you're concerned about contaminants, unpleasant tastes and odors, hard water, or simply want to better understand what's coming out of your faucet, we're here to help you make an informed decision.</p>
-        <p>Because you shouldn't need to become a water treatment expert to feel confident about the water in your home.</p>
-
-        <h2 class="clear-display">More than a water company</h2>
-        <p>From the beginning, I've wanted Sunday to stand for something greater than the products we install.</p>
-        <p>I believe businesses have an opportunity to do real good—not only for their customers, but for their employees and the communities around them.</p>
-        <p>I want Sunday to be a place where people are challenged to grow, equipped with valuable skills, and encouraged to become leaders. A company that doesn't simply create jobs, but creates opportunities.</p>
-        <p>My Christian faith has shaped much of that vision. I believe that what we're given comes with a responsibility to steward it well, serve others, and use our success for something beyond ourselves.</p>
-        <p>That's also why we're building a commitment to dedicate <strong>10% of our annual profits toward bringing clean drinking water to communities in need</strong>, beginning in Africa.</p>
-        <p>While we help families here in Connecticut enjoy better water at home, I want our work to help families across the world gain access to something so many of us take for granted.</p>
-
-        <h2 class="clear-display">Building something that lasts</h2>
-        <p>I have big ambitions for Sunday. I want to build a company known throughout New England for exceptional service, honest business practices, and a team that genuinely cares about the people we serve.</p>
-        <p>But I don't believe success is measured by revenue or size alone.</p>
-        <p>I believe it's measured by the trust we earn, the people we develop, and the good we're able to do along the way.</p>
-        <p>That's the kind of company I'm setting out to build.</p>
-        <p>And it all starts with something as simple as a glass of water.</p>
-        <p class="about-sign">— Founder, Sunday</p>
-      </div>
-    </section>
-
-    <section class="clear-sec" style="position: relative; padding: 10px 20px 100px">
-      <div class="clear-sticker" style="max-width: 740px; margin: 0 auto; background: #0E2E2C; color: #F3EDDC; border-radius: 28px; padding: 42px 28px; text-align: center; box-shadow: var(--shadow)">
-        <p class="clear-display" style="color: #F3EDDC; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.08; margin: 0">Good water.<br>Straight answers.<br>A company<span class="about-purpose-break"><br></span> with purpose.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="clear-foot" style="position: relative; background: #0E2E2C; color: #F3EDDC; padding: 40px 28px 28px">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
-      <a href="index.html" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Back to Sunday</a>
-      <span style="color: rgba(243,237,220,.7); display: inline-flex; align-items: center; min-height: 44px">© 2026 Sunday</span>
+    <figure class="ah-pic"><img src="img/about.webp" alt="Sunday's founder with his husky on a hay bale among fall pumpkins" width="576" height="1024"><figcaption>Our founder, and our unofficial mascot</figcaption></figure>
+  </div>
+</section>
+<section class="band sky" aria-labelledby="why-h">
+  <div class="wrap prose">
+    <h2 id="why-h">Why we do this</h2>
+    <p>Honestly, we got into this because of what we learned about the rules, not the water.</p>
+    <p>Most of our drinking water rules date back to the 1970s and 1990s. Researchers estimate forever chemicals (PFAS) are in the tap water of close to 200 million Americans<sup><a href="sources.html#source-4" aria-label="Source 4">4</a></sup>. In 2024 the EPA finally set the first legal limits for six of them, and gave water utilities until 2029 to comply<sup><a href="sources.html#source-6" aria-label="Source 6">6</a></sup>.</p>
+    <p>Then the EPA moved to push that deadline to 2031 and to drop the limits for four of the six chemicals<sup><a href="sources.html#source-7" aria-label="Source 7">7</a></sup>.</p>
+    <p>So nobody is coming to fix it at the plant any time soon. The one place you can control what's in your water is your own tap, and most people don't know that.</p>
+    <p class="pull">That's why we do this.</p>
+  </div>
+</section>
+<section class="band" aria-labelledby="pf-h">
+  <div class="wrap">
+    <h2 id="pf-h">Forever chemicals, in plain English</h2>
+    <p class="lede">PFAS are man-made chemicals used since the 1940s in nonstick pans, waterproof coatings, firefighting foam and food packaging. They don't break down, so they build up in water, soil and people. These are the six the EPA set out to limit in 2024, and what each has been linked to<sup><a href="sources.html#source-8" aria-label="Source 8">8</a>,<a href="sources.html#source-9" aria-label="Source 9">9</a></sup>.</p>
+    <div class="pfgrid"><article class="pf"><h3>PFOA</h3><p class="pf-use">Used in: Teflon, stain-proof fabric</p><p>Kidney and testicular cancer, high cholesterol, liver damage, weaker response to vaccines, high blood pressure in pregnancy, lower birth weight.</p><p class="pf-st">Classified as cancer-causing in people in 2023. Still has a federal limit.</p></article><article class="pf"><h3>PFOS</h3><p class="pf-use">Used in: Scotchgard, firefighting foam</p><p>Weaker immune system, high cholesterol, liver and thyroid effects, lower birth weight.</p><p class="pf-st">Classified as possibly cancer-causing in 2023. Still has a federal limit.</p></article><article class="pf"><h3>PFHxS</h3><p class="pf-use">Used in: Firefighting foam, carpets</p><p>Thyroid problems, liver effects, weaker immune response.</p><p class="pf-st">EPA has moved to drop its federal limit.</p></article><article class="pf"><h3>PFNA</h3><p class="pf-use">Used in: Food packaging, fabrics</p><p>Lower birth weight, developmental effects, liver damage, higher cholesterol, immune effects.</p><p class="pf-st">EPA has moved to drop its federal limit.</p></article><article class="pf"><h3>GenX</h3><p class="pf-use">Used in: The "safer" replacement for PFOA</p><p>Liver and kidney damage, immune and developmental effects in animal studies.</p><p class="pf-st">EPA has moved to drop its federal limit.</p></article><article class="pf"><h3>PFBS</h3><p class="pf-use">Used in: Replacement for PFOS</p><p>Thyroid, kidney and reproductive effects in animal studies.</p><p class="pf-st">Part of the mixture limit EPA has moved to drop.</p></article></div>
+    <p class="pf-end">You can't see, taste or smell any of them. A utility report tells you what left the plant. A test at your sink tells you what you're drinking. Reverse osmosis at the kitchen tap is the filter stage built to reduce them.</p>
+  </div>
+</section>
+<section class="band sky" aria-labelledby="ap-h">
+  <div class="wrap">
+    <h2 id="ap-h">A simpler approach to clean water</h2>
+    <p class="lede">I wanted to build a company that makes water treatment simple, affordable and easy for everyday homeowners.</p>
+    <div class="nos">
+      <div><span class="ico"><svg width="28" height="28"><use href="#doc"/></svg></span><b>No confusing explanations</b><p>Plain answers about what's in your water and what fixes it.</p></div>
+      <div><span class="ico"><svg width="28" height="28"><use href="#wrench"/></svg></span><b>No unnecessary equipment</b><p>We only suggest what your water actually needs.</p></div>
+      <div><span class="ico"><svg width="28" height="28"><use href="#tag"/></svg></span><b>No high-pressure sales</b><p>A free test, one clear price, and time to decide.</p></div>
     </div>
-  </footer>
-
+    <p class="prose" style="margin-top:28px">Just honest answers, easy solutions, and quality systems put in by professionals who care about doing the job right. You shouldn't need to become a water expert to feel good about the water in your home.</p>
+  </div>
+</section>
+<section class="band green" aria-labelledby="mw-h">
+  <div class="wrap mw">
+    <div>
+      <h2 id="mw-h">More than a water company</h2>
+      <p>From the start, I've wanted Sunday to stand for something bigger than the products we install. Businesses can do real good for their customers, their employees and their communities.</p>
+      <p>I want Sunday to be a place where people grow, learn real skills and become leaders. A company that doesn't just create jobs, but creates opportunities.</p>
+      <p>My Christian faith has shaped much of that vision. I believe what we're given comes with a responsibility to use it well, serve others and put our success toward something beyond ourselves.</p>
+    </div>
+    <div class="give"><b>10%</b><p>of our yearly profits, committed to bringing clean drinking water to communities in need, starting in Africa.</p></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="bl-h">
+  <div class="wrap prose">
+    <h2 id="bl-h">Building something that lasts</h2>
+    <p>I have big goals for Sunday. I want us to be known across New England for great service, honest business and a team that truly cares about the people we serve.</p>
+    <p>But I don't think success is measured by money or size alone. It's measured by the trust we earn, the people we help grow, and the good we do along the way.</p>
+    <p>And it all starts with something as simple as a glass of water.</p>
+    <p class="sig">— Founder, Sunday Water Co.</p>
+  </div>
+</section>
+<section class="band brand" aria-labelledby="ac-h">
+  <div class="wrap acta">
+    <div><h2 id="ac-h">See what's in your water</h2><p class="lede">Get a water plan for your home in about 2 minutes, then book a free test to confirm it.</p></div>
+    <div class="row"><a class="btn" href="index.html#water-plan">Start my water plan</a><a class="btn line" href="tel:+14752414486">Call 475-241-4486</a></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><img src="img/logo-white.png" alt="Sunday Water Co." width="132" height="60" loading="lazy"></a>
+      <p>Clean water for Connecticut homes. Clean from every tap.</p>
+      <p style="margin-top:12px">Sunday Water Co.<br>Water testing, filtration and softeners<br>Serving homes across Connecticut<br><a href="tel:+14752414486" style="display:inline">475-241-4486</a></p>
+    </div>
+    <div><b>Systems</b><a href="index.html#systems">Essential</a><a href="index.html#systems">Soft</a><a href="index.html#systems">Complete</a><a href="index.html#systems">Compare systems</a></div>
+    <div><b>Learn</b><a href="index.html#test">The water test</a><a href="index.html#ct">Look up your town</a><a href="index.html#faq">FAQ</a><a href="about.html">About Sunday</a><a href="sources.html">Sources</a></div>
+    <div><b>Contact</b><a href="tel:+14752414486">475-241-4486</a><a href="index.html#water-plan">Book a free test</a><span>Serving Connecticut</span></div>
+  </div>
+  <div class="legal"><span>© 2026 Sunday Water Co.</span><span>Water treatment systems are not intended to diagnose, treat or prevent disease.</span></div>
+</footer>
+<script>{const b=document.getElementById('mbtn'),p=document.getElementById('mpanel');b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)});const hd=document.querySelector('header');const f=()=>hd.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',f,{passive:true});f()}</script>
 </body>
 </html>
