@@ -227,14 +227,14 @@
             '<h2 class="sq-q clear-display">Where should we <span class="clear-script">send it,</span> ' + esc(first()) + '?</h2>' +
             '<p class="sq-help">We text you the plan and the open test times. That’s it. No spam, no sharing.</p>' +
             '<div class="sq-field"><label for="sqPhone" class="clear-caps">Mobile number</label><input id="sqPhone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="(860) 555-0123" value="' + esc(state.a.phone || '') + '"><span class="sq-err">Add a 10-digit mobile number.</span></div>' +
-            '<div class="sq-field"><label for="sqEmail" class="clear-caps">Email <span style="font-weight:600;text-transform:none;letter-spacing:0;color:#5A6E64">(optional)</span></label><input id="sqEmail" type="email" inputmode="email" autocomplete="email" enterkeyhint="done" placeholder="you@example.com" value="' + esc(state.a.email || '') + '"><span class="sq-err">That email doesn’t look right.</span></div>' +
+            '<div class="sq-field"><label for="sqEmail" class="clear-caps">Email</label><input id="sqEmail" type="email" inputmode="email" autocomplete="email" enterkeyhint="done" placeholder="you@example.com" value="' + esc(state.a.email || '') + '"><span class="sq-err">That email doesn’t look right.</span></div>' +
             '<p class="sq-fine">By continuing you agree to get a text and a call from Sunday Water Co. about your water test. Message rates may apply. Reply STOP to opt out.</p>';
         },
         valid: function () {
           var ph = ($('sqPhone').value || '').replace(/\D/g, '');
           var em = ($('sqEmail').value || '').trim();
           setBad($('sqPhone'), !(ph.length === 10 || (ph.length === 11 && ph.charAt(0) === '1')));
-          setBad($('sqEmail'), !!em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em));
+          setBad($('sqEmail'), !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em));
           return !cardEl.querySelector('.is-bad');
         },
         read: function () { state.a.phone = $('sqPhone').value.trim(); state.a.email = $('sqEmail').value.trim(); },
