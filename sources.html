@@ -1,86 +1,99 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sources — Sunday Water Co.</title>
-  <meta name="description" content="Sources for the water-quality figures on the Sunday Water Co. website.">
-  <meta name="theme-color" content="#0E2E2C">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Playball&display=swap" rel="stylesheet">
-  <link rel="icon" href="assets/favicon.png?v=4" type="image/png">
-  <link rel="apple-touch-icon" href="assets/favicon.png?v=4">
-  <link rel="stylesheet" href="styles.css?v=97">
-  <script src="app.js?v=35" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | Sunday Water Co.</title>
+<meta name="description" content="Every source behind the facts on the Sunday Water Co. site: EPA, CDC, USGS, Connecticut DPH, university studies and water reports.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.sundaywaterct.com/sources">
+<meta name="theme-color" content="#4a7c6c">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunday Water Co.">
+<meta property="og:title" content="Sources | Sunday Water Co.">
+<meta property="og:description" content="Every source behind the facts on the Sunday Water Co. site: EPA, CDC, USGS, Connecticut DPH, university studies and water reports.">
+<meta property="og:url" content="https://www.sundaywaterct.com/sources">
+<meta property="og:image" content="https://www.sundaywaterct.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>.ahero{background:radial-gradient(900px 420px at 90% 0%,#2f5a4e 0%,transparent 60%),var(--navy);color:#fff;padding:140px max(4vw,16px) clamp(40px,5vw,72px)}
+.ah-kick{color:var(--mint);font-weight:700;margin-bottom:12px}
+.ahero h1{font-size:clamp(38px,5vw,60px);color:#fff}
+.ah-sub{color:#dcebe5;font-size:18px;max-width:60ch;margin-top:16px}
+.srcwrap{max-width:900px}
+.srcwrap h2{font-size:clamp(24px,3vw,30px);margin:36px 0 14px}
+.srcwrap h2:first-child{margin-top:0}
+.srcl{padding-left:22px;display:grid;gap:12px;color:var(--soft);font-size:15px;margin:0}
+.srcl li{padding-left:4px;overflow-wrap:anywhere}
+.srcl li:target{background:var(--sky);border-radius:8px}
+.srcl a{color:var(--blue);font-weight:600}
+@media(max-width:560px){.ahero{padding-top:116px}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
-<body>
-
-  <div class="utility-bar clear-caps">
-    <p>Community driven<span class="utility-extra"><span class="utility-dot" aria-hidden="true">·</span>Connecticut</span><span class="utility-extra"><span class="utility-dot" aria-hidden="true">·</span>Free in-home water test</span></p>
-    <a href="tel:+14752414486">475-241-4486</a>
-  </div>
-
-  <header style="position: relative; z-index: 20; background: #0E2E2C; color: #F3EDDC">
-    <nav aria-label="Main" style="width: 100%; max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px">
-      <a href="index.html" class="sunday-mark" aria-label="Sunday Water Co."><img src="assets/sunday-wordmark.png?v=2" alt="" width="141" height="64"></a>
-      <div style="display: flex; align-items: center; gap: 10px">
-        <div class="clear-navlinks clear-caps" style="display: flex; align-items: center; gap: 26px; font-size: 16px; margin-right: 10px">
-          <a href="index.html#map" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Water map</a>
-          <a href="index.html#filtration" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Filtration</a>
-          <a href="index.html#pricing" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Systems</a>
-          <a href="about.html" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">About</a>
-        </div>
-        <a href="book.html" class="clear-caps clear-btn btn-butter clear-navbook" style="text-decoration: none; background: var(--ink); color: #fff; padding: 0 22px; border-radius: var(--r-btn); min-height: 44px; display: inline-flex; align-items: center; font-size: 16px">Test my water</a>
-        <button type="button" id="menuBtn" class="clear-menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu" style="width: 48px; height: 48px; border: 2px solid #0E2E2C; border-radius: var(--r-btn); background: #F3EDDC; color: #0E2E2C; cursor: pointer; padding: 0; box-shadow: var(--shadow)">
-          <svg id="iconOpen" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12M3 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <svg id="iconClose" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" hidden><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-      </div>
+<body class="sub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="chk" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#4a7c6c"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2.5C16 8 19 11.5 19 15a7 7 0 0 1-14 0c0-3.5 3-7 7-12.5z" fill="none" stroke="#4a7c6c" stroke-width="2"/><path d="M9 15.5a3 3 0 0 0 3 3" stroke="#4a7c6c" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.8-4.3l-2.8 2.8-3-.7-.7-3z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h6M9 15h6M9 7h3" stroke="#4a7c6c" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5M5.5 9v11h13V9" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><path d="M12 11.5c1.8 2.4 2.8 3.8 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1.2 1-2.6 2.8-5z" fill="#4a7c6c"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12.5V3.5h9l9 9-9 9z" fill="none" stroke="#4a7c6c" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.8" fill="#4a7c6c"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path d="M5 3.5h4l1.5 4.5-2.3 1.5a11 11 0 0 0 6.3 6.3l1.5-2.3 4.5 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <linearGradient id="tankG" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3f0eb"/><stop offset="1" stop-color="#b5cfc5"/></linearGradient>
+    <linearGradient id="softG" x1="0" x2="1"><stop offset="0" stop-color="#3f6e60"/><stop offset=".6" stop-color="#2c5246"/><stop offset="1" stop-color="#1f3d35"/></linearGradient>
+  </defs>
+</svg>
+<header class="fnav">
+  <div class="nbar">
+    <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mpanel"><span></span><span></span></button>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html#systems">Systems</a><a href="index.html#ct">Town water</a><a href="index.html#why">Why Sunday</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a>
     </nav>
-    <div id="menu" class="clear-menusheet clear-sticker clear-caps" hidden style="position: absolute; left: 16px; right: 16px; top: calc(100% + 10px); background: #F3EDDC; color: #0E2E2C; border-radius: 22px; padding: 10px; gap: 4px; font-size: 20px">
-      <a href="start.html" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water check</a>
-      <a href="index.html#map" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Water map</a>
-      <a href="index.html#filtration" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Filtration</a>
-      <a href="index.html#pricing" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">Systems</a>
-      <a href="about.html" style="text-decoration: none; padding: 0 14px; min-height: 52px; display: flex; align-items: center; border-radius: 14px">About</a>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 4px 4px">
-        <a href="book.html" style="flex: 1 1 140px; text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: 999px; min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 16px">Test my water</a>
-        <div class="menu-actions" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 4px 4px">
-        <a href="start.html" class="clear-caps btn-butter" style="text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: var(--r-btn); min-height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16px; border: 1.5px solid var(--ink)">Find my system &rarr;</a>
-        <a href="book.html" class="clear-caps" style="text-decoration: none; background: #F3EDDC; color: #0E2E2C; border-radius: var(--r-btn); min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 1.5px solid var(--ink)">Book the free test</a>
-        <a href="tel:+14752414486" class="clear-caps" style="text-decoration: none; background: #0E2E2C; color: #F3EDDC; border-radius: var(--r-btn); min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 15px; border: 1.5px solid var(--ink)">Call 475-241-4486</a>
-      </div>
+    <a class="logo" href="index.html"><img src="img/logo.png" alt="Sunday Water Co. logo" width="104" height="48"></a>
+    <div class="hright">
+      <span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Connecticut</span>
+      <a class="phone" href="tel:+14752414486" aria-label="Call 475-241-4486"><svg width="18" height="18"><use href="#tel"/></svg><span>475-241-4486</span></a>
+      <a class="btn" href="index.html#water-plan">Get a free test</a>
     </div>
+  </div>
+  <div class="mpanel" id="mpanel" hidden>
+    <a href="index.html#systems">Systems</a><a href="index.html#test">Water test</a><a href="index.html#how">How it works</a><a href="index.html#why">Why Sunday</a><a href="index.html#ct">Town water</a><a href="index.html#faq">FAQ</a><a href="about.html">About</a>
+    <a href="tel:+14752414486" class="mtel"><svg width="18" height="18"><use href="#tel"/></svg>475-241-4486</a>
+    <span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Serving Connecticut</span>
+  </div>
+</header>
+<main id="top">
+<section class="ahero small"><div class="wrap"><p class="ah-kick">Sources</p><h1>Where our numbers come from</h1><p class="ah-sub">Every fact on our site comes from a government agency, a university study or a published water report. Here's the full list.</p></div></section>
+<section class="band"><div class="wrap srcwrap">
+<h2>About page and general facts</h2><ol class="srcl"><li id="source-1">Environmental Working Group, Tap Water Database (2021–2023 data). Reported in "New data show widespread chemical contamination of drinking water," The New Lede, February 2025. <a href="https://www.thenewlede.org/2025/02/new-data-widespread-chemical-contamination-drinking-water/" target="_blank" rel="noopener noreferrer">https://www.thenewlede.org/2025/02/new-data-widespread-chemical-contamination-drinking-water/</a></li><li id="source-2">Environmental Working Group, "Drinking water: New frameworks needed to account for multiple contaminants and protect public health." <a href="https://www.ewg.org/tapwater/drinking-water-new-frameworks-needed.php" target="_blank" rel="noopener noreferrer">https://www.ewg.org/tapwater/drinking-water-new-frameworks-needed.php</a></li><li id="source-3">American Water Works Association, Buried No Longer: Confronting America's Water Infrastructure Challenge (2012). <a href="https://trenchlesstechnology.com/awwa-report-finds-1-trillion-needed-for-drinking-water-infrastructure/" target="_blank" rel="noopener noreferrer">https://trenchlesstechnology.com/awwa-report-finds-1-trillion-needed-for-drinking-water-infrastructure/</a></li><li id="source-4">Andrews, D. &amp; Naidenko, O., "Population-Wide Exposure to Per- and Polyfluoroalkyl Substances from Drinking Water in the United States," Environmental Science &amp; Technology Letters (2020). <a href="https://doi.org/10.1021/acs.estlett.0c00713" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acs.estlett.0c00713</a></li><li id="source-5">U.S. Environmental Protection Agency, "PFAS Explained" (2023). <a href="https://www.epa.gov/system/files/documents/2023-10/final-virtual-pfas-explainer-508.pdf" target="_blank" rel="noopener noreferrer">https://www.epa.gov/system/files/documents/2023-10/final-virtual-pfas-explainer-508.pdf</a></li><li id="source-6">U.S. Environmental Protection Agency, "Per- and Polyfluoroalkyl Substances (PFAS) National Primary Drinking Water Regulation," final rule, April 2024 (limits for PFOA, PFOS, PFHxS, PFNA, HFPO-DA and mixtures including PFBS; compliance by 2029). <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank" rel="noopener noreferrer">https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas</a></li><li id="source-7">U.S. Environmental Protection Agency, announcement of May 14, 2025: keep the PFOA and PFOS limits, extend the compliance deadline to 2031, and rescind and reconsider the limits for PFHxS, PFNA, HFPO-DA and the mixture hazard index. <a href="https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos" target="_blank" rel="noopener noreferrer">https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos</a></li><li id="source-8">Agency for Toxic Substances and Disease Registry (CDC), "PFAS and Your Health: What are the health effects of PFAS?" <a href="https://www.atsdr.cdc.gov/pfas/health-effects/index.html" target="_blank" rel="noopener noreferrer">https://www.atsdr.cdc.gov/pfas/health-effects/index.html</a></li><li id="source-9">International Agency for Research on Cancer (WHO), Monographs Volume 135: PFOA classified as carcinogenic to humans (Group 1) and PFOS as possibly carcinogenic (Group 2B), November 2023. <a href="https://www.iarc.who.int/news-events/iarc-monographs-evaluate-the-carcinogenicity-of-perfluorooctanoic-acid-pfoa-and-perfluorooctanesulfonic-acid-pfos/" target="_blank" rel="noopener noreferrer">iarc.who.int</a></li></ol>
+<h2>Health risks section</h2><ul class="srcl"><li>Evans, S. et al., "Cumulative risk analysis of carcinogenic contaminants in United States drinking water," Heliyon (2019), Environmental Working Group. <a href="https://www.ewg.org/tapwater/chemical-mixtures-may-interact-and-raise-cancer-risks.php" target="_blank" rel="noopener">www.ewg.org</a></li><li>U.S. Environmental Protection Agency, "Our Current Understanding of the Human Health and Environmental Risks of PFAS." <a href="https://www.epa.gov/pfas/our-current-understanding-human-health-and-environmental-risks-pfas" target="_blank" rel="noopener">www.epa.gov</a></li><li>Centers for Disease Control and Prevention, "About Childhood Lead Poisoning Prevention." <a href="https://www.cdc.gov/lead-prevention/about/" target="_blank" rel="noopener">www.cdc.gov</a></li><li>U.S. Geological Survey and CT Department of Public Health, "Private Well Owners Urged to Test Water Quality; New USGS Report Shows High Arsenic/Uranium Levels in Some Wells" (2021). <a href="https://portal.ct.gov/dph/newsroom/press-releases---2021/private-well-owners-urged-to-test-water-quality--new-report-shows-high-arsenic-uranium-in-some-wells" target="_blank" rel="noopener">portal.ct.gov</a></li><li>King's College London, "Hard water linked to risk of eczema in infants" (2016), Journal of Allergy and Clinical Immunology. <a href="https://www.kcl.ac.uk/archive/news/kings/newsrecords/2016/05%20may/hard-water-linked-to-risk-of-eczema-in-infants" target="_blank" rel="noopener">www.kcl.ac.uk</a></li><li>U.S. Geological Survey, "Tap water study detects PFAS 'forever chemicals' across the US" (2023). <a href="https://www.usgs.gov/news/national-news-release/tap-water-study-detects-pfas-forever-chemicals-across-us" target="_blank" rel="noopener">www.usgs.gov</a></li></ul><h2>Town water map and water plan</h2><ul class="srcl"><li>U.S. EPA Safe Drinking Water Information System: active Connecticut community water systems serving 1,000+ people, and the towns they serve. <a href="https://data.epa.gov/efservice/WATER_SYSTEM/PRIMACY_AGENCY_CODE/CT/PWS_TYPE_CODE/CWS/PWS_ACTIVITY_CODE/A/POPULATION_SERVED_COUNT/>/999/CSV" target="_blank" rel="noopener">data.epa.gov</a></li><li>Environmental Working Group, Tap Water Database (state-reported test data, 2021–2023), and each utility's annual water quality report. <a href="https://www.ewg.org/tapwater/" target="_blank" rel="noopener">www.ewg.org</a></li><li>Connecticut Private Well Records Workgroup report, September 2020: about 23% of residents on private wells. <a href="https://portal.ct.gov/-/media/water/workgroup-reports/private-well-records-report-september-2020---final.pdf" target="_blank" rel="noopener">portal.ct.gov</a></li><li>Gross, E. & Brown, C. (2020), "Arsenic and uranium occurrence in private wells in Connecticut, 2013–18," USGS Open-File Report 2020–1111. <a href="https://www.usgs.gov/publications/arsenic-and-uranium-occurrence-private-wells-connecticut-2013-18-a-spatially-weighted" target="_blank" rel="noopener">www.usgs.gov</a></li><li>Flanagan, S. & Brown, C. (2017), "Arsenic and Uranium in Private Wells in Connecticut, 2013–15," USGS Open-File Report 2017–1046, with CT DPH. <a href="https://pubs.usgs.gov/of/2017/1046/ofr20171046.pdf" target="_blank" rel="noopener">pubs.usgs.gov</a></li></ul>
+<p class="tp-note" style="margin-top:28px">Utility numbers cover a whole water system, not one home's faucet. A free in-home test is how we see what's at your sink.</p>
+</div></section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><img src="img/logo-white.png" alt="Sunday Water Co." width="132" height="60" loading="lazy"></a>
+      <p>Clean water for Connecticut homes. Clean from every tap.</p>
+      <p style="margin-top:12px">Sunday Water Co.<br>Water testing, filtration and softeners<br>Serving homes across Connecticut<br><a href="tel:+14752414486" style="display:inline">475-241-4486</a></p>
     </div>
-  </header>
-
-  <main>
-    <section class="sources">
-      <div class="sources-inner">
-        <div class="clear-caps eyebrow" style="font-size: 14px; color: #3E8F74">The Problem</div>
-        <h1 class="clear-display">Sources</h1>
-        <ol>
-          <li id="source-1">Environmental Working Group, Tap Water Database (2021–2023 data). Reported in "New data show widespread chemical contamination of drinking water," The New Lede, February 2025. <a href="https://www.thenewlede.org/2025/02/new-data-widespread-chemical-contamination-drinking-water/" target="_blank" rel="noopener noreferrer">https://www.thenewlede.org/2025/02/new-data-widespread-chemical-contamination-drinking-water/</a></li>
-          <li id="source-2">Environmental Working Group, "Drinking water: New frameworks needed to account for multiple contaminants and protect public health." <a href="https://www.ewg.org/tapwater/drinking-water-new-frameworks-needed.php" target="_blank" rel="noopener noreferrer">https://www.ewg.org/tapwater/drinking-water-new-frameworks-needed.php</a></li>
-          <li id="source-3">American Water Works Association, Buried No Longer: Confronting America's Water Infrastructure Challenge (2012). <a href="https://trenchlesstechnology.com/awwa-report-finds-1-trillion-needed-for-drinking-water-infrastructure/" target="_blank" rel="noopener noreferrer">https://trenchlesstechnology.com/awwa-report-finds-1-trillion-needed-for-drinking-water-infrastructure/</a></li>
-          <li id="source-4">Andrews, D. &amp; Naidenko, O., "Population-Wide Exposure to Per- and Polyfluoroalkyl Substances from Drinking Water in the United States," Environmental Science &amp; Technology Letters (2020). <a href="https://doi.org/10.1021/acs.estlett.0c00713" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/acs.estlett.0c00713</a></li>
-          <li id="source-5">U.S. Environmental Protection Agency, "PFAS Explained" (2023). <a href="https://www.epa.gov/system/files/documents/2023-10/final-virtual-pfas-explainer-508.pdf" target="_blank" rel="noopener noreferrer">https://www.epa.gov/system/files/documents/2023-10/final-virtual-pfas-explainer-508.pdf</a></li>
-          <li id="source-6">U.S. Environmental Protection Agency, "Per- and Polyfluoroalkyl Substances (PFAS) National Primary Drinking Water Regulation," final rule, April 2024 (limits for PFOA, PFOS, PFHxS, PFNA, HFPO-DA and mixtures including PFBS; compliance by 2029). <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank" rel="noopener noreferrer">https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas</a></li>
-          <li id="source-7">U.S. Environmental Protection Agency, announcement of May 14, 2025: keep the PFOA and PFOS limits, extend the compliance deadline to 2031, and rescind and reconsider the limits for PFHxS, PFNA, HFPO-DA and the mixture hazard index. <a href="https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos" target="_blank" rel="noopener noreferrer">https://www.epa.gov/newsreleases/epa-announces-it-will-keep-maximum-contaminant-levels-pfoa-pfos</a></li>
-          <li id="source-8">Agency for Toxic Substances and Disease Registry (CDC), "PFAS and Your Health: What are the health effects of PFAS?" <a href="https://www.atsdr.cdc.gov/pfas/health-effects/index.html" target="_blank" rel="noopener noreferrer">https://www.atsdr.cdc.gov/pfas/health-effects/index.html</a></li>
-          <li id="source-9">International Agency for Research on Cancer (WHO), Monographs Volume 135: PFOA classified as carcinogenic to humans (Group 1) and PFOS as possibly carcinogenic (Group 2B), November 2023. <a href="https://www.iarc.who.int/news-events/iarc-monographs-evaluate-the-carcinogenicity-of-perfluorooctanoic-acid-pfoa-and-perfluorooctanesulfonic-acid-pfos/" target="_blank" rel="noopener noreferrer">iarc.who.int</a></li>
-        </ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="clear-foot" style="position: relative; background: #0E2E2C; color: #F3EDDC; padding: 40px 28px 28px">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
-      <a href="index.html" class="clear-navlink" style="text-decoration: none; color: #F3EDDC; min-height: 44px; display: inline-flex; align-items: center">Back to Sunday</a>
-      <span style="color: rgba(243,237,220,.7); display: inline-flex; align-items: center; min-height: 44px">© 2026 Sunday</span>
-    </div>
-  </footer>
-
+    <div><b>Systems</b><a href="index.html#systems">Essential</a><a href="index.html#systems">Soft</a><a href="index.html#systems">Complete</a><a href="index.html#systems">Compare systems</a></div>
+    <div><b>Learn</b><a href="index.html#test">The water test</a><a href="index.html#ct">Look up your town</a><a href="index.html#faq">FAQ</a><a href="about.html">About Sunday</a><a href="sources.html">Sources</a></div>
+    <div><b>Contact</b><a href="tel:+14752414486">475-241-4486</a><a href="index.html#water-plan">Book a free test</a><span>Serving Connecticut</span></div>
+  </div>
+  <div class="legal"><span>© 2026 Sunday Water Co.</span><span>Water treatment systems are not intended to diagnose, treat or prevent disease.</span></div>
+</footer>
+<script>{const b=document.getElementById('mbtn'),p=document.getElementById('mpanel');b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o)});const hd=document.querySelector('header');const f=()=>hd.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',f,{passive:true});f()}</script>
 </body>
 </html>
