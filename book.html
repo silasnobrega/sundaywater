@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/favicon.png?v=4">
   <link rel="stylesheet" href="styles.css?v=97">
   <script src="data/ct-towns-map.js" defer></script>
-  <script src="app.js?v=35" defer></script>
+  <script src="app.js?v=36" defer></script>
 </head>
 <body>
 
@@ -69,7 +69,7 @@
       </div>
       <div class="clear-sticker clear-formcard" style="flex: 1 1 460px; min-width: 0; background: #F3EDDC; border-radius: 28px; padding: 32px; box-shadow: var(--shadow)">
         <!-- TODO: connect to your CRM / email (see README). Right now submit only shows the confirmation. -->
-        <form id="bookForm" style="display: flex; flex-direction: column; gap: 18px">
+        <form id="bookForm" style="display: flex; flex-direction: column; gap: 18px"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
             <div><label for="fName" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Full name</label><input id="fName" name="name" class="clear-field" type="text" autocomplete="name" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>
             <div><label for="fPhone" class="clear-caps" style="display: block; font-size: 13px; margin-bottom: 7px">Phone</label><input id="fPhone" name="phone" class="clear-field" type="tel" autocomplete="tel" required style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 12px 16px; border: 2px solid #0E2E2C; border-radius: 14px; min-height: 52px; color: #0E2E2C; background: #FFFFFF"></div>

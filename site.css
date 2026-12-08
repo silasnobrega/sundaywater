@@ -1,3 +1,4 @@
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/plus-jakarta-sans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE  big national home-service brand: bright, confident, friendly, built to convert (Sunrun-style)
    IDEA   the clean water company's home page: lifestyle scenes in rounded frames, a quote form near the top, a plan comparison
    PICTURE a full-bleed illustrated Connecticut home on a bright morning, with a town quote card on it
@@ -682,3 +683,14 @@ h2{color:var(--deepfoam)}
 #ct h2{color:var(--deepfoam)}
 main>.band.brand:last-child + footer, main:has(>.band.brand:last-child)+footer{margin-top:0}
 @media(min-width:561px){.hcopy{padding-top:max(clamp(28px,5vw,72px),118px)}}
+.menu a{white-space:nowrap}
+@media(max-width:1180px) and (min-width:1001px){.fnav .hright .phone span{display:none}.fnav .menu{gap:18px}}
+
+/* ---- audit fixes: contrast ---- */
+:root{--seafoam:#4a7c6c}
+#ct .stat cite,.tp-src,.tp-note,.fineprint{color:#4f6660}
+.brand p,.brand .lede,.brand li{color:#fff}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.skip:focus{top:12px}
+.trust small{color:#fff}
+.steps:focus-visible{outline:3px solid var(--seafoam);outline-offset:4px}
