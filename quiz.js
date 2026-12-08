@@ -452,7 +452,7 @@
     } catch (e) {}
     if (CONFIG.leadEndpoint) {
       try {
-        fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(function () {});
+        fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({}, lead, { _subject: 'New water check lead: ' + (lead.name || '') + ' (' + (lead.town || 'town not given') + ')', _template: 'table', _captcha: 'false', Source: 'Water check (/start)', answers: JSON.stringify(lead.answers), in_their_words: JSON.stringify(lead.in_their_words), tags: (lead.tags || []).join(', ') })), keepalive: true }).catch(function () {});
       } catch (e) {}
     } else if (window.console) {
       console.log('[Sunday quiz] lead (set window.SUNDAY_LEAD_ENDPOINT to POST this):', lead);
