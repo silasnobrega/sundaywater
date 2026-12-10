@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/start", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/start/", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/start.html", "destination": "/?open=water-plan#water-plan", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/img/(.*)",
