@@ -517,11 +517,12 @@
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-v');
         if (s.kind === 'single') {
+          // Stay on this step. The visitor taps Next when they are ready, so they can change the answer first.
           state.a[s.key] = v;
           btns.forEach(function (o) { o.setAttribute('aria-checked', String(o === b)); });
           afterAnswer(s);
           save();
-          setTimeout(function () { go(1); }, reduceMotion ? 0 : 220);
+          setFoot();
         } else {
           var cur = (state.a[s.key] || []).slice();
           var opt = s.opts.filter(function (o) { return o.v === v; })[0];
@@ -587,7 +588,7 @@
 
   function setFoot() {
     var s = step();
-    if (s.kind === 'build' || s.kind === 'result' || s.kind === 'single') { footEl.hidden = true; document.querySelector('.sq').style.setProperty('--sq-foot-h', '0px'); return; }
+    if (s.kind === 'build' || s.kind === 'result') { footEl.hidden = true; document.querySelector('.sq').style.setProperty('--sq-foot-h', '0px'); return; }
     document.querySelector('.sq').style.removeProperty('--sq-foot-h');
     footEl.hidden = false;
     footInner.innerHTML = '<button type="button" id="sqNext" class="sq-btn clear-caps"' + (canAdvance() ? '' : ' disabled') + '>' + esc(s.cta || 'Next') + '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
@@ -609,6 +610,7 @@
   function next() {
     var s = step();
     if (s.read) s.read();
+    if ((s.kind === 'single' || s.kind === 'multi') && !canAdvance()) return;
     if (s.valid && !s.valid()) { var bad = cardEl.querySelector('.is-bad input, .is-bad select'); if (bad) bad.focus(); return; }
     if (s.onDone) s.onDone();
     go(1);

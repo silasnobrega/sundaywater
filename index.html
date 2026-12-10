@@ -444,7 +444,7 @@ function render(dir){
   const st=S[i];F.classList.toggle('fact',st.type==='fact');BK.disabled=i===0||st.type==='done'||st.type==='load';bar();
   let h='';
   if(st.type==='text'){h=`${st.kick?`<p class="fl-kick">${st.kick}</p>`:''}<h2 id="fq">${st.q}</h2><p class="fl-sub">${st.sub}</p><label class="fl-in" for="fl-t">${st.label}<input id="fl-t" list="fl-towns" autocomplete="off" placeholder="${st.ph}" value="${esc(A[st.id]||'')}"><datalist id="fl-towns">${W?W.towns.map(t=>`<option value="${t[0]}">`).join(''):''}</datalist></label><p class="fl-err" id="fl-err" role="alert"></p>`+cta('Continue')}
-  if(st.type==='single'||st.type==='multi'){const m=st.type==='multi';const sub=typeof st.sub==='function'?st.sub():st.sub;h=`<h2 id="fq">${st.q}</h2>${sub?`<p class="fl-sub">${esc(sub)}</p>`:''}<div class="fl-opts" role="${m?'group':'radiogroup'}" aria-labelledby="fq">`+st.opts.map(([v,l,sm])=>{const on=m?has(st.id,v):A[st.id]===v;return `<button type="button" class="fl-opt ${m?'multi':''}" data-v="${v}" ${m?`aria-pressed="${on}"`:`role="radio" aria-checked="${on}"`}><span>${l}${sm?`<small>${sm}</small>`:''}</span><span class="mk">${tick}</span></button>`}).join('')+'</div>'+(st.id==='own'&&A.own==='rent'?'<p class="fl-note">That\'s okay. Our free test is for homeowners, but you can still get your water plan and share it with your landlord.</p>':'')+(m?cta('Continue',0,0,!(A[st.id]||[]).length):'')}
+  if(st.type==='single'||st.type==='multi'){const m=st.type==='multi';const sub=typeof st.sub==='function'?st.sub():st.sub;h=`<h2 id="fq">${st.q}</h2>${sub?`<p class="fl-sub">${esc(sub)}</p>`:''}<div class="fl-opts" role="${m?'group':'radiogroup'}" aria-labelledby="fq">`+st.opts.map(([v,l,sm])=>{const on=m?has(st.id,v):A[st.id]===v;return `<button type="button" class="fl-opt ${m?'multi':''}" data-v="${v}" ${m?`aria-pressed="${on}"`:`role="radio" aria-checked="${on}"`}><span>${l}${sm?`<small>${sm}</small>`:''}</span><span class="mk">${tick}</span></button>`}).join('')+'</div>'+(st.id==='own'&&A.own==='rent'?'<p class="fl-note">That\'s okay. Our free test is for homeowners, but you can still get your water plan and share it with your landlord.</p>':'')+cta('Continue',0,0,m?!(A[st.id]||[]).length:!A[st.id])}
   if(st.type==='fact'){const f=st.get();h=`<div class="fl-fact"><div class="big">${f.big}</div><h2 id="fq">${f.h}</h2><p>${f.p}</p>${f.c?`<cite>Source: ${f.c}</cite>`:''}</div>`+cta('Got it')}
   if(st.type==='load'){const items=['Checking your water source','Matching what you notice','Sizing for '+(A.baths==='4'?'4 or more':esc(A.baths||'your'))+' bathroom'+(A.baths==='1'?'':'s'),'Building your water plan'];h=`<div class="fl-load"><div class="fl-ring" aria-hidden="true"></div><h2 id="fq">Building your water plan…</h2><ul class="fl-checks">${items.map(t=>`<li><i>${tick}</i>${t}</li>`).join('')}</ul></div>`}
   if(st.type==='plan'){const r=planFor(),pi=P_INFO[r.k],town=esc(A.town||'your home');
@@ -474,10 +474,26 @@ function render(dir){
 function wire(st){
   const goB=document.getElementById('fl-go');
   if(st.type==='text'){const t=document.getElementById('fl-t');const nx=()=>{const v=t.value.trim(),er=document.getElementById('fl-err');if(!v){er.textContent='Enter your town to continue.';t.focus();return}const f=findTown(v);if(W&&!f&&A._tried!==v){A._tried=v;er.textContent='We couldn\'t find a Connecticut town called "'+v+'". Check the spelling, or tap Continue again to use it anyway.';return}A.town=f?f[0]:v;delete A._tried;save();go(1)};goB.onclick=nx;t.onkeydown=e=>{if(e.key==='Enter')nx()}}
-  if(st.type==='single')B.querySelectorAll('.fl-opt').forEach(o=>o.onclick=()=>{A[st.id]=o.dataset.v;save();B.querySelectorAll('.fl-opt').forEach(x=>x.setAttribute('aria-checked',x===o));if(st.id==='own'&&A.own==='rent'){render(1);return}setTimeout(()=>go(1),260)});
-  if(st.type==='single'&&st.id==='own'&&A.own==='rent'){const CT=document.getElementById('fl-cta');CT.innerHTML='<button class="btn" type="button" id="fl-go">Continue</button>';CT.hidden=false;F.classList.add('has-cta');document.getElementById('fl-go').onclick=()=>go(1)}
-  if(st.type==='multi')B.querySelectorAll('.fl-opt').forEach(o=>o.onclick=()=>{let a=A[st.id]||[];const v=o.dataset.v;if(a.includes(v))a=a.filter(x=>x!==v);else{a=v===st.none?[v]:a.filter(x=>x!==st.none).concat(v)}A[st.id]=a;save();B.querySelectorAll('.fl-opt').forEach(x=>x.setAttribute('aria-pressed',a.includes(x.dataset.v)));document.getElementById('fl-go').disabled=!a.length});
-  if(st.type==='multi')goB.onclick=()=>go(1);
+  if(st.type==='single'){
+    B.querySelectorAll('.fl-opt').forEach(o=>o.onclick=()=>{
+      A[st.id]=o.dataset.v;save();
+      B.querySelectorAll('.fl-opt').forEach(x=>x.setAttribute('aria-checked',x===o));
+      const btn=document.getElementById('fl-go');if(btn)btn.disabled=!A[st.id];
+      if(st.id==='own'){
+        let note=B.querySelector('.fl-note');
+        if(A.own==='rent'){
+          if(!note){
+            note=document.createElement('p');note.className='fl-note';
+            note.textContent='That\'s okay. Our free test is for homeowners, but you can still get your water plan and share it with your landlord.';
+            const opts=B.querySelector('.fl-opts');if(opts)opts.insertAdjacentElement('afterend',note);
+          }
+        }else if(note)note.remove();
+      }
+    });
+    if(goB)goB.onclick=()=>{if(!A[st.id])return;go(1)};
+  }
+  if(st.type==='multi')B.querySelectorAll('.fl-opt').forEach(o=>o.onclick=()=>{let a=A[st.id]||[];const v=o.dataset.v;if(a.includes(v))a=a.filter(x=>x!==v);else{a=v===st.none?[v]:a.filter(x=>x!==st.none).concat(v)}A[st.id]=a;save();B.querySelectorAll('.fl-opt').forEach(x=>x.setAttribute('aria-pressed',a.includes(x.dataset.v)));const btn=document.getElementById('fl-go');if(btn)btn.disabled=!a.length});
+  if(st.type==='multi'&&goB)goB.onclick=()=>{if(!(A[st.id]||[]).length)return;go(1)};
   if(st.type==='fact'||st.type==='plan')goB.onclick=()=>go(1);
   const cp=document.getElementById('fl-copy');if(cp)cp.onclick=()=>{const r=planFor(),pi=P_INFO[r.k];const txt=`My Sunday Water Co. water plan for ${A.town||'our home'}\nLikely fit: ${pi.n} (${pi.t})\nWhy: ${r.why.join(' ')}\nNext step: a free in-home water test. Book at https://www.sundaywaterct.com/book or call 475-241-4486.`;const msg=document.getElementById('fl-copied');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{msg.textContent='Copied. Paste it in a text or email to your landlord.'}).catch(()=>{msg.textContent='Copy didn\'t work here. Call us at 475-241-4486 and we\'ll help.'})};
   if(st.type==='contact')goB.onclick=async()=>{const g=id=>document.getElementById(id).value.trim();A.name=g('fl-name');A.phone=g('fl-phone');A.email=g('fl-email');A.time=document.getElementById('fl-time').value;save();

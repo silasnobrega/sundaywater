@@ -1,75 +1,127 @@
 /*
- * POST /api/thank-you  (Vercel serverless function)
+ * POST /api/thank-you
  *
- * The site's forms call this right after a lead is sent to Web3Forms. It builds the
- * personalized thank-you email and sends it to the homeowner through Resend.
+ * Sends the customer's confirmation as soon as a lead is accepted. The pages call
+ * this only after Web3Forms has the submission, and they do not wait on the result,
+ * so a mail failure never blocks Silas's inbox or the success screen.
+ *
+ * Web3Forms' autoresponder is a Pro dashboard setting (from-name and a short intro,
+ * not this letter, and not a from address on sundaywaterct.com). sundaywaterct.com
+ * is already verified in Resend, so this function sends the letter directly.
  *
  * Vercel environment variables:
- *   RESEND_API_KEY   required. From resend.com (after verifying sundaywaterct.com there).
- *   MAIL_FROM        optional. Default: "Silas at Sunday Water Co. <silas@sundaywaterct.com>"
+ *   RESEND_API_KEY   required to actually send. Without it, the letter is logged and skipped.
+ *   MAIL_FROM        optional. Default: Silas at Sunday Water <silas@sundaywaterct.com>
  *   MAIL_REPLY_TO    optional. Default: silas@sundaywaterct.com
- *   MAIL_BCC         optional. Send yourself a copy of every thank-you email.
+ *   MAIL_BCC         optional. A copy of each letter, already set to Silas.
  */
+const crypto = require('crypto');
 const { renderThankYouEmail } = require('../email/thank-you-email.js');
 
-const ALLOWED_ORIGINS = ['https://www.sundaywaterct.com', 'https://sundaywaterct.com'];
+const SUBJECT = 'Your free water test with Sunday Water';
+
+function originHost(req) {
+  const origin = req.headers.origin || '';
+  if (!origin) return '';
+  try { return new URL(origin).host.toLowerCase(); } catch (e) { return 'invalid'; }
+}
+
+function originAllowed(req) {
+  const host = originHost(req);
+  if (!host) return true;
+  if (host === 'invalid') return false;
+  if (host === 'www.sundaywaterct.com' || host === 'sundaywaterct.com') return true;
+  if (host === 'localhost' || host.startsWith('localhost:') || host.startsWith('127.0.0.1')) return true;
+  const self = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  return !!self && host === self;
+}
+
+function mailFrom() {
+  const raw = process.env.MAIL_FROM || 'Silas at Sunday Water <silas@sundaywaterct.com>';
+  return String(raw).replace(/Sunday Water Co\./g, 'Sunday Water');
+}
+
+function validEmail(to) {
+  return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/.test(to) && to.length <= 200;
+}
+
+function send(res, code, obj) {
+  res.statusCode = code;
+  if (obj == null) return res.end();
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(obj));
+}
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || '';
-  if (ALLOWED_ORIGINS.includes(origin)) {
+  if (origin && originAllowed(req)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
   if (req.method === 'OPTIONS') {
     res.setHeader('Access-Control-Allow-Methods', 'POST');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    return res.status(204).end();
+    return send(res, 204);
   }
-  if (req.method !== 'POST') return res.status(405).json({ ok: false });
-
-  // Only our own pages may trigger an email.
-  if (origin && !ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ ok: false });
+  if (req.method !== 'POST') return send(res, 405, { ok: false });
+  if (!originAllowed(req)) return send(res, 403, { ok: false });
 
   let lead = req.body || {};
-  if (typeof lead === 'string') { try { lead = JSON.parse(lead); } catch (e) { lead = {}; } }
+  if (typeof lead === 'string') {
+    if (lead.length > 30000) return send(res, 400, { ok: false });
+    try { lead = JSON.parse(lead); } catch (e) { lead = {}; }
+  }
+  if (!lead || typeof lead !== 'object' || Array.isArray(lead)) return send(res, 400, { ok: false });
 
-  // Bots: honeypot fields filled in. Pretend it worked.
-  if (lead._honey || lead.botcheck === true || lead.botcheck === 'true') return res.status(200).json({ ok: true });
+  // Honeypot. Same fields the forms already use. Pretend it worked.
+  if (lead._honey || lead.botcheck === true || lead.botcheck === 'true') {
+    return send(res, 200, { ok: true, sent: false });
+  }
 
   const to = String(lead.email || lead.Email || '').trim();
-  if (!/^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/.test(to) || to.length > 200) {
-    return res.status(400).json({ ok: false, error: 'bad email' });
-  }
-
-  if (!process.env.RESEND_API_KEY) {
-    console.error('[thank-you] RESEND_API_KEY is not set');
-    return res.status(500).json({ ok: false });
-  }
+  if (!validEmail(to)) return send(res, 400, { ok: false, error: 'bad email' });
 
   const email = renderThankYouEmail(lead);
+  if (email.subject !== SUBJECT || /Sunday Water Co\./.test(email.html + email.text + mailFrom())) {
+    console.error('[thank-you] refused to send a letter that does not match the Sunday Water copy');
+    return send(res, 500, { ok: false });
+  }
+
   const body = {
-    from: process.env.MAIL_FROM || 'Silas at Sunday Water Co. <silas@sundaywaterct.com>',
+    from: mailFrom(),
     to: [to],
     reply_to: process.env.MAIL_REPLY_TO || 'silas@sundaywaterct.com',
-    subject: email.subject.replace(/[\r\n]+/g, ' '),
+    subject: SUBJECT,
     html: email.html,
     text: email.text
   };
-  if (process.env.MAIL_BCC) body.bcc = [process.env.MAIL_BCC];
+  if (process.env.MAIL_BCC && validEmail(process.env.MAIL_BCC)) body.bcc = [process.env.MAIL_BCC];
+
+  if (!process.env.RESEND_API_KEY) {
+    console.log('[thank-you] dry-run (RESEND_API_KEY is not set)\n' + email.text);
+    return send(res, 200, { ok: true, sent: false, reason: 'missing_api_key' });
+  }
+
+  const idem = crypto.createHash('sha256').update(to.toLowerCase() + '\n' + email.text).digest('hex');
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': idem
+      },
       body: JSON.stringify(body)
     });
     if (!r.ok) {
-      console.error('[thank-you] Resend error', r.status, await r.text());
-      return res.status(502).json({ ok: false });
+      console.error('[thank-you] Resend error', r.status);
+      return send(res, 502, { ok: false, sent: false });
     }
-    return res.status(200).json({ ok: true, topics: email.topics });
+    console.log('[thank-you] sent');
+    return send(res, 200, { ok: true, sent: true });
   } catch (e) {
-    console.error('[thank-you] send failed', e);
-    return res.status(502).json({ ok: false });
+    console.error('[thank-you] send failed');
+    return send(res, 502, { ok: false, sent: false });
   }
 };
