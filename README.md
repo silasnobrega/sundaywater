@@ -33,46 +33,11 @@ npm run dev        # serves the folder at http://localhost:3000
 
 No Node? `python3 -m http.server 3000` from this folder does the same job.
 
-To open it on your phone: make sure the phone is on the same Wi-Fi, find the computer's LAN address (`ipconfig getifaddr en0` on a Mac, `ipconfig` on Windows), and visit `http://<that-address>:3000/start.html` on the phone. Chrome DevTools device mode (Cmd/Ctrl+Shift+M, pick "iPhone") is the quick alternative.
+To open it on your phone: make sure the phone is on the same Wi-Fi, find the computer's LAN address (`ipconfig getifaddr en0` on a Mac, `ipconfig` on Windows), and visit `http://<that-address>:3000/` on the phone. Chrome DevTools device mode (Cmd/Ctrl+Shift+M, pick "iPhone") is the quick alternative.
 
-## The water check (`start.html`)
+## The water plan (homepage)
 
-A mobile-first intake quiz modeled on the Hims & Hers "assessment" funnel, built around **identity archetypes**: two questions sort the visitor into one of six types, the quiz names the type back to them (the identity shift), then asks that type's own follow-ups in its own voice, shows the town's real water data, captures contact, and writes the recommendation *for that type*. The product is framed as what someone like them does, not as a pitch.
-
-| File | What it is |
-|---|---|
-| `archetypes.md` | The six archetypes: identity, the shift line, voice, pain points, product lean. **Read this first.** |
-| `quiz_map.json` | Every question, answer, branch, archetype weight and tag, plus the archetype copy and the plan cards. All copy lives here; edit it without touching code. |
-| `quiz.js` | The engine: loads the map, runs the sort, renders each screen, builds the recommendation from the archetype + tags, hands off to `book.html`. |
-| `quiz.css` | Scoped under `.sq` so it can't restyle the rest of the site. Also holds the phone sticky bar on the home page. |
-| `start.html` | The page. Loads `quiz.css` + `quiz.js` and the town water data. |
-
-**The map:**
-
-```mermaid
-flowchart TD
-  I[Intro] --> N[First name]
-  N --> Q1["Q1 What brought you here? (7 answers, weight 3)"]
-  Q1 --> Q2["Q2 When something isn't right, you… (5 answers, weight 2)"]
-  Q2 --> R{{"Sort: highest total wins"}}
-  R --> REV["Reveal: '{name}, you're a Scrutinizer.' identity + shift"]
-  REV --> T[Town] --> TR[Town water report]
-  TR --> S[Scrutinizer: last tested / what you see / in your words / who drinks it]
-  TR --> P[Protector: what's in the bottle / city or well / in your words / own or rent]
-  TR --> F[Fixer: where it shows / what you tried / in your words / own or rent]
-  TR --> V[Investigator: what you flagged / what you want / in your words / own or rent]
-  TR --> FS[Fresh Start: what came with the house / first thing noticed / in your words / who's in the house]
-  TR --> ST[Standard-Setter: what it tastes like / how much bottled / in your words / own or rent]
-  S & P & F & V & FS & ST --> B[Building your plan] --> C[Phone + email] --> RES["Result written for the archetype → plan card → book.html prefilled"]
-```
-
-**Archetypes and leans:** `scrutinizer` → test first · `protector` → kitchen-tap RO · `fixer` → Soft · `investigator` → test first (a measurement, not a pitch) · `freshstart` → test first (a baseline) · `standard` → Essential. Branch answers carry tags (`hard`, `health`, `taste`, `sed`, `well`, `rent`, `softener`, …) that can override the lean; renters always get the kitchen tap. The rules are `recommend()` in `quiz.js`.
-
-**Entry points:** hero address bar on the home page, the "Find my system" buttons, a phone-only sticky bar that slides up once the hero scrolls away, and on phones a bottom-sheet invitation that appears once per visit (after 6 seconds or once the hero scrolls away) and can be dismissed. Phones see the normal home page; nobody is forced into the funnel. Deep links: `start.html#address=...`, `start.html#town=Guilford`, `start.html#source=well`, add `&restart=1` to clear a saved session. Hashes, not `?query=`, because Vercel's `cleanUrls` redirect drops a query string.
-
-**Leads:** every finished quiz is stored in the browser under `localStorage["sunday_quiz_leads"]` with the archetype, every answer, the open-text answers (`in_their_words`), the tags and the recommendation. To send them somewhere real, set `window.SUNDAY_LEAD_ENDPOINT` in `start.html` to a Formspree, Zapier catch-hook, Supabase or CRM URL; the quiz POSTs one JSON object per lead. The booking form on `book.html` also receives the answers in the URL hash plus hidden `quiz_plan` and `quiz_archetype` fields.
-
-**Editing copy:** change `quiz_map.json`. `*word*` renders in the script face; `{name}` and `{town}` are replaced. Keep the `tags` and `w` (weights) on each answer; the engine reads them. Add an archetype by adding it to `archetypes` and giving it a `branches` entry and at least one opener answer that weights toward it.
+The current intake is the water plan on the homepage (`index.html`, section `#start`). Buttons and `/#water-plan` open it. A finished plan posts to Web3Forms, then asks `/api/thank-you` to email the customer. `/start` permanently redirects to that form. The older water-check quiz is gone.
 
 ## The drop animation (home page, "Follow a drop through your home")
 

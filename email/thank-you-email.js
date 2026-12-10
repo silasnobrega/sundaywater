@@ -3,7 +3,7 @@
  *
  *   renderThankYouEmail(lead) -> { subject, html, text }
  *
- * `lead` is the object a site form already posts (water plan, /book, or /start).
+ * `lead` is the object a site form already posts (homepage water plan or /book).
  * Only mapped answers are quoted back. Free text and unknown fields are dropped.
  * The company name in this email is always "Sunday Water".
  *

@@ -511,7 +511,7 @@ function go(d){let n=i+d;while(n>0&&n<S.length&&!visible(S[n]))n+=d;if(d<0&&S[n]
 function ans(){const o={};S.forEach(q=>{if(!q.opts||A[q.id]==null||A[q.id]==='')return;const m=Object.fromEntries(q.opts),v=A[q.id];const k=typeof q.q==='string'?q.q:q.id;o[k]=Array.isArray(v)?v.map(x=>m[x]||x).join(', '):(m[v]||v)});return o}
 function open(town){if(town){A.town=town;save()}i=0;if(A.town)i=1;F.hidden=false;document.body.classList.add('flow-open');render(1)}
 function close(){F.hidden=true;document.body.classList.remove('flow-open')}
-window.openWaterPlan=open;const hp=()=>{if(location.hash==='#water-plan'){setTimeout(()=>open(),200);try{history.replaceState(null,'',location.pathname)}catch(e){}}};hp();addEventListener('hashchange',hp);
+window.openWaterPlan=open;const hp=()=>{const flag=(new URLSearchParams(location.search).get('open')||'').split('#')[0];if(location.hash==='#water-plan'||flag==='water-plan'){setTimeout(()=>open(),200);try{history.replaceState(null,'',location.pathname)}catch(e){}}};hp();addEventListener('hashchange',hp);
 BK.onclick=()=>go(-1);document.getElementById('fl-close').onclick=close;
 F.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.querySelectorAll('a[href="#start"],[data-flow]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));

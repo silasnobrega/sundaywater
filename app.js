@@ -456,7 +456,7 @@
     var field = $('heroAddr');
     field.value = (field.value || '').trim();
     // Hash instead of ?address= so the value survives the clean-URL redirect on Vercel.
-    window.location.href = 'start.html' + (field.value ? '#address=' + encodeURIComponent(field.value) : '');
+    window.location.href = '/#water-plan';
   });
   render();
   }
@@ -588,7 +588,7 @@
   if ($('heroAddr') && $('heroAddrList')) {
     attachAddressSuggest($('heroAddr'), $('heroAddrList'), function (item) {
       $('heroAddr').value = item.line;
-      window.location.href = 'start.html#address=' + encodeURIComponent(item.line);
+      window.location.href = '/#water-plan';
     });
   }
 
@@ -676,7 +676,7 @@
     }
   }
 
-  /* ---------------- Prefill from the water check (start.html hands off here) ---------------- */
+  /* ---------------- Prefill from an older booking link ---------------- */
   if ($('bookForm')) {
     try {
       var qp = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));

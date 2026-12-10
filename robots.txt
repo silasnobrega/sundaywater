@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /start
 
 Sitemap: https://www.sundaywaterct.com/sitemap.xml
