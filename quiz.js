@@ -452,7 +452,13 @@
     } catch (e) {}
     if (CONFIG.leadEndpoint) {
       try {
-        fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({}, lead, { access_key: '832dee19-4fe1-44d8-bb6c-5fd0d8817cf2', from_name: 'Sunday Water website', botcheck: false, subject: 'New water check lead: ' + (lead.name || '') + ' (' + (lead.town || 'town not given') + ')', Source: 'Water check (/start)', answers: JSON.stringify(lead.answers), in_their_words: JSON.stringify(lead.in_their_words), tags: (lead.tags || []).join(', ') })), keepalive: true }).catch(function () {});
+        fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({}, lead, { access_key: '832dee19-4fe1-44d8-bb6c-5fd0d8817cf2', from_name: 'Sunday Water website', botcheck: false, subject: 'New water check lead: ' + (lead.name || '') + ' (' + (lead.town || 'town not given') + ')', Source: 'Water check (/start)', answers: JSON.stringify(lead.answers), in_their_words: JSON.stringify(lead.in_their_words), tags: (lead.tags || []).join(', ') })), keepalive: true })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success === true; }); })
+          .then(function (ok) {
+            // Instant thank-you email, only after the lead was accepted (api/thank-you.js). Never blocks the lead.
+            if (ok && lead.email) fetch('/api/thank-you', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }).catch(function () {});
+          })
+          .catch(function () {});
       } catch (e) {}
     } else if (window.console) {
       console.log('[Sunday quiz] lead (set window.SUNDAY_LEAD_ENDPOINT to POST this):', lead);
