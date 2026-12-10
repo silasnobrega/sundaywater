@@ -191,6 +191,9 @@
       .then(function (j) {
         if (btn) { btn.disabled = false; btn.textContent = label; }
         if (j.success !== true) { err.innerHTML = 'We couldn\'t send that just now. Please call or text <a href="tel:+14752414486">475-241-4486</a> and we\'ll book you right away.'; return; }
+        // Instant thank-you email to the homeowner (api/thank-you.js)
+        var tyPayload = Object.assign({}, payload); delete tyPayload.access_key;
+        fetch('/api/thank-you', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tyPayload), keepalive: true }).catch(function () {});
         $('bookedSummary').textContent = 'Water test in ' + (data.get('town') || 'your town') +
           (slot ? ', ' + slot.textContent.toLowerCase() : '') + ". We'll call or text you to confirm.";
         form.hidden = true;
