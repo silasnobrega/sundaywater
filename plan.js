@@ -20,7 +20,7 @@
       name: 'Whole Home',
       detail: 'Sediment filter, carbon tank and softener at the main line, plus a reverse osmosis drinking water system at the kitchen sink. $4,795.',
       image: '/img/complete.webp',
-      alt: 'An under-sink reverse osmosis system beside one treatment tank and a brine tank. The sediment filter and a separate carbon tank are not in this photo.'
+      alt: 'An under-sink reverse osmosis system beside a softener and a brine tank. The sediment filter and the activated carbon tank are not in this photo.'
     },
     onetank: {
       name: 'One Tank + RO',
