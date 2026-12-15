@@ -16,27 +16,21 @@
   };
   var COMPLIANCE = { avg: 1, lraa: 1, '90th': 1 };
   var PLANS = {
-    essential: {
-      name: 'Essential',
-      detail: 'Whole-house sediment and carbon filter.',
-      image: 'assets/price-essential.png',
-      alt: 'A blue sediment filter beside two whole-house tanks'
+    whole: {
+      name: 'Whole Home',
+      detail: 'Sediment filter, carbon tank and softener at the main line, plus a reverse osmosis drinking water system at the kitchen sink. $4,795.',
+      image: '/img/complete.webp',
+      alt: 'An under-sink reverse osmosis system beside one treatment tank and a brine tank. The sediment filter and a separate carbon tank are not in this photo.'
     },
-    soft: {
-      name: 'Soft',
-      detail: 'A water softener for the whole house.',
-      image: 'assets/price-soft.png',
-      alt: 'A water softener tank beside a brine tank'
-    },
-    complete: {
-      name: 'Complete',
-      detail: 'Soft water through the house, and reverse osmosis at the kitchen sink.',
-      image: 'assets/price-complete.png',
-      alt: 'A softener, a whole-house filter, and a reverse osmosis tap'
+    onetank: {
+      name: 'One Tank + RO',
+      detail: 'The one treatment tank your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. $3,495.',
+      image: '/img/essential.webp',
+      alt: 'A single whole-house treatment tank. The reverse osmosis system is not in this photo.'
     },
     test: {
-      name: 'A free in-home test',
-      detail: 'A technician tests the tap at this address and leaves you the results.',
+      name: 'A free water test',
+      detail: 'A 10-minute test at the kitchen sink. You keep the results.',
       image: '',
       alt: ''
     }
@@ -274,9 +268,8 @@
       if ((c.key === 'tthm' || c.key === 'haa5') && (c.pct_of_limit || 0) >= 40) carbon = true;
       if (RO_KEYS[c.key] && rankOf(c) >= 3) ro = true;
     });
-    if (ro) return { id: 'complete', carbon: carbon, soft: soft, ro: true };
-    if (soft) return { id: 'soft', carbon: carbon, soft: true, ro: false };
-    return { id: 'essential', carbon: carbon, soft: false, ro: false };
+    if (soft && (carbon || ro)) return { id: 'whole', carbon: carbon, soft: true, ro: ro };
+    return { id: 'onetank', carbon: carbon, soft: soft, ro: ro };
   }
 
   function names(list) {
@@ -291,20 +284,15 @@
       if (profile === 'M') return 'We don’t have this town’s utility report in this set. The free test is how we see what’s actually at this address.';
       return 'A utility report cannot see a private well. The free test measures what is actually coming out of this tap.';
     }
-    var roNames = findings.filter(function (f) { return RO_KEYS[f.key] && f.rank >= 3; }).map(function (f) { return f.name; });
-    if (choice.id === 'complete') {
-      var what = names(roNames) || 'a contaminant worth taking out of drinking water';
-      return 'The report shows ' + what + '. Complete is soft water through the house and reverse osmosis at the kitchen sink.';
+    if (choice.id === 'whole') {
+      var bits = [];
+      if (choice.soft) bits.push('hard water');
+      if (choice.carbon) bits.push('chlorine treatment');
+      if (choice.ro) bits.push('a drinking-water contaminant on the report');
+      var what = names(bits) || 'more than one thing to treat';
+      return 'The report points to ' + what + '. Whole Home is a sediment filter, a carbon tank and a softener at the main line, plus a reverse osmosis drinking water system at the kitchen sink. The price is $4,795.';
     }
-    if (choice.id === 'soft') {
-      var extra = choice.carbon ? ' Carbon in Essential is the piece that takes out chlorine taste, if that bothers you after the test.' : '';
-      return 'This system’s water is hard enough to spot glass and scale up heaters. Soft is the plan for that.' + extra;
-    }
-    var byproduct = findings.filter(function (f) { return f.key === 'tthm' || f.key === 'haa5'; })[0];
-    if (byproduct) {
-      return byproduct.name + ' is ' + byproduct.level + '. Essential is a whole-house sediment and carbon filter, which is what takes chlorine taste out of every faucet.';
-    }
-    return 'This water is disinfected with chlorine. Essential is a whole-house sediment and carbon filter, which is what takes that taste out of every faucet.';
+    return 'One Tank + RO is the one treatment tank your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,495.';
   }
 
   function profileLine(profile, utils) {
