@@ -24,9 +24,9 @@
     },
     onetank: {
       name: 'One Tank + RO',
-      detail: 'The one treatment tank your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. $3,495.',
+      detail: 'An activated carbon tank or a water softener, whichever your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. $3,495.',
       image: '/img/essential.webp',
-      alt: 'A single whole-house treatment tank. The reverse osmosis system is not in this photo.'
+      alt: 'An activated carbon tank. A water softener is the other choice, and the reverse osmosis system is not in this photo.'
     },
     test: {
       name: 'A free water test',
@@ -292,7 +292,7 @@
       var what = names(bits) || 'more than one thing to treat';
       return 'The report points to ' + what + '. Whole Home is a sediment filter, a carbon tank and a softener at the main line, plus a reverse osmosis drinking water system at the kitchen sink. The price is $4,795.';
     }
-    return 'One Tank + RO is the one treatment tank your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,495.';
+    return 'One Tank + RO is an activated carbon tank or a water softener, whichever your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,495.';
   }
 
   function profileLine(profile, utils) {
