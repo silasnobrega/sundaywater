@@ -67,7 +67,7 @@ Search the project for `[` to find every placeholder:
 
 - `[Phone]` — nav, mobile menu, footer (make the nav one a `tel:` link)
 - `[Email]` — footer
-- `$[X,XXX]` and `$[XX]/mo` — the three plan prices
+- Published prices are Whole Home at $4,795 and One Tank + RO at $3,495. Do not add a monthly amount.
 - `[Financing terms…]` — lender disclosure under pricing
 - `HIC.[0000000]` — your CT Home Improvement Contractor registration number (CT requires it on advertising)
 

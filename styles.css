@@ -1386,7 +1386,7 @@ div:not([style*="text-align: center"]) > .eyebrow::before { display: none; }
 }
 
 /* =====================================================================
-   Brand palette (Sunday Water Co.): seafoam #8FC9B5 · cream #F3EDDC · black-teal #0E2E2C · brick #B6432F
+   Brand palette (Sunday Water): seafoam #8FC9B5 · cream #F3EDDC · black-teal #0E2E2C · brick #B6432F
    Red is the accent, so anything sitting on red reads in cream.
    ===================================================================== */
 .btn-butter, .clear-navlinks a.btn-butter { background: var(--brick) !important; color: var(--cream) !important; border-color: var(--ink) !important; }

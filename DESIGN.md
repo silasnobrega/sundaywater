@@ -1,4 +1,4 @@
-# Sunday Water Co. — design brief
+# Sunday Water — design brief
 
 **The vibe in one line:** the 1952 Sunday-supplement ad for a water company that actually exists.
 

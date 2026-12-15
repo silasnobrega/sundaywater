@@ -78,7 +78,7 @@ header .btn{min-height:46px;padding:0 22px;font-size:15px}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:16/10}}
 /* plans */
 .sky{background:var(--sky)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
 .plan{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
 .plan.pop{border-color:var(--blue)}
 .plan .pic{height:250px;background:#fff;position:relative;border-bottom:1px solid var(--line)}
@@ -87,6 +87,11 @@ header .btn{min-height:46px;padding:0 22px;font-size:15px}
 .flag{position:absolute;top:16px;left:16px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;z-index:1}
 .plan .body{padding:26px;display:flex;flex-direction:column;flex:1}
 .plan .sub{color:var(--soft);font-size:15px;margin-top:6px}
+.plan .amt{font-size:clamp(32px,3vw,42px);font-weight:800;letter-spacing:-.03em;margin-top:8px;line-height:1}
+.plan .pic.shots{height:auto;min-height:200px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:16px 14px 10px}
+.plan .pic.shots figure{margin:0;flex:1 1 0;min-width:0;text-align:center}
+.plan .pic.shots img{position:static;inset:auto;width:100%;height:148px;max-width:none;object-fit:contain}
+.plan .pic.shots figcaption{font-size:12px;font-weight:700;color:var(--soft);line-height:1.3;margin-top:6px}
 .plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px;font-size:16px}
 .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .plan li svg{margin-top:4px}
@@ -317,6 +322,8 @@ header .btn{min-height:44px;font-size:14px;padding:0 16px}
 .plans{margin-top:28px;align-items:stretch}
 .plans>*{flex-basis:86%}
 .plan .pic{height:200px}
+.plan .pic.shots{height:auto}
+.plan .pic.shots img{height:112px}
 .plan .body{padding:22px}
 .live{margin-top:28px}
 .lcard{aspect-ratio:4/5}
@@ -676,6 +683,8 @@ h2{color:var(--deepfoam)}
 /* ---- spacing & overlap fixes ---- */
 .btn{line-height:1.2;text-align:center;padding-top:12px;padding-bottom:12px}
 .plan.pop .pic img{top:58px;height:calc(100% - 72px)}
+.plan .pic.shots img,.plan.pop .pic.shots img{position:static;top:auto;inset:auto;width:100%;height:148px;max-height:148px;object-fit:contain}
+@media(max-width:640px){.plan .pic.shots img,.plan.pop .pic.shots img{height:112px;max-height:112px}}
 .wq .wqh{align-items:baseline}
 .wq .wqh b{flex:1 1 auto;min-width:0}
 .wq .wqh span{flex:0 0 auto;text-align:right;white-space:nowrap}
