@@ -78,7 +78,7 @@ header .btn{min-height:46px;padding:0 22px;font-size:15px}
 @media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:16/10}}
 /* plans */
 .sky{background:var(--sky)}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
 .plan{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
 .plan.pop{border-color:var(--blue)}
 .plan .pic{height:250px;background:#fff;position:relative;border-bottom:1px solid var(--line)}
@@ -96,8 +96,10 @@ header .btn{min-height:46px;padding:0 22px;font-size:15px}
 .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .plan li svg{margin-top:4px}
 .plan .btn{margin-top:auto;width:100%}
+.plan .buy{margin-top:auto}
+.plan .buy .btn{margin-top:0}
 .plan .best{font-size:14px;color:var(--soft);margin-bottom:16px;padding-top:16px;border-top:1px solid var(--line)}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan .pic{height:240px}}
+@media(max-width:1100px){.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;scroll-padding-inline:4px}.plans>*{flex:0 0 min(420px,88%);scroll-snap-align:start}.plan .pic{height:240px}}
 /* compare */
 .cmp{margin-top:32px;background:#fff;border-radius:var(--r);overflow-x:auto}
 .cmp table{width:100%;border-collapse:collapse;min-width:560px;font-size:16px}
@@ -335,10 +337,10 @@ header .btn{min-height:44px;font-size:14px;padding:0 16px}
 .steps li{padding:22px}
 .swipe{display:flex!important}
 .cmp{border-radius:18px;margin-top:20px}
-.cmp table{min-width:0;font-size:14px;table-layout:fixed}
-.cmp th,.cmp td{padding:12px 4px}
+.cmp table{min-width:680px;font-size:13px;table-layout:auto}
+.cmp th,.cmp td{padding:12px 8px}
 .cmp th{font-size:12.5px}
-.cmp th:first-child,.cmp td:first-child{width:44%;padding-left:14px}
+.cmp th:first-child,.cmp td:first-child{width:auto;padding-left:14px}
 .yes{width:24px;height:24px;font-size:13px}
 .rostrip img{height:140px}
 .halfpic .report{padding:20px}

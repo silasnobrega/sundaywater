@@ -67,7 +67,7 @@ Search the project for `[` to find every placeholder:
 
 - `[Phone]` — nav, mobile menu, footer (make the nav one a `tel:` link)
 - `[Email]` — footer
-- Published prices are Whole Home at $4,795 and One Tank + RO at $3,495. Do not add a monthly amount.
+- Published prices are Whole Home at $4,795, Carbon + RO at $3,495, and Softener + RO at $3,295. Do not add a monthly amount.
 - `[Financing terms…]` — lender disclosure under pricing
 - `HIC.[0000000]` — your CT Home Improvement Contractor registration number (CT requires it on advertising)
 
