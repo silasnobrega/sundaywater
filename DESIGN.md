@@ -46,6 +46,9 @@ domestic, a little proud. The site should feel **printed**, not rendered.
 ## Voice
 - Short declaratives. Confident, plain, warm. "Good water. Good living." Mid-century ad cadence without pastiche.
 
+## Offers
+Published prices are Whole Home at $4,795, Carbon + RO at $3,495, and Softener + RO at $3,295. Do not add a monthly amount or a discount.
+
 ## What this means for each piece
 | Piece | Treatment |
 |---|---|

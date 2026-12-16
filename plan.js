@@ -22,11 +22,17 @@
       image: '/img/complete.webp',
       alt: 'An under-sink reverse osmosis system beside a softener and a brine tank. The sediment filter and the activated carbon tank are not in this photo.'
     },
-    onetank: {
-      name: 'One Tank + RO',
-      detail: 'An activated carbon tank or a water softener, whichever your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. $3,495.',
+    carbon: {
+      name: 'Carbon + RO',
+      detail: 'An activated carbon tank (Clack catalytic carbon, no drain needed), plus the reverse osmosis drinking water system at the kitchen sink. $3,495.',
       image: '/img/essential.webp',
-      alt: 'An activated carbon tank. A water softener is the other choice, and the reverse osmosis system is not in this photo.'
+      alt: 'An activated carbon tank. The reverse osmosis system is not in this photo.'
+    },
+    softener: {
+      name: 'Softener + RO',
+      detail: 'A water softener (Fleck 5600SXT), plus the reverse osmosis drinking water system at the kitchen sink. $3,295.',
+      image: '/img/soft.webp',
+      alt: 'A Fleck 5600SXT water softener: a mineral tank and a brine tank. The reverse osmosis system is not in this photo.'
     },
     test: {
       name: 'A free water test',
@@ -269,7 +275,8 @@
       if (RO_KEYS[c.key] && rankOf(c) >= 3) ro = true;
     });
     if (soft && (carbon || ro)) return { id: 'whole', carbon: carbon, soft: true, ro: ro };
-    return { id: 'onetank', carbon: carbon, soft: soft, ro: ro };
+    if (soft) return { id: 'softener', carbon: carbon, soft: true, ro: ro };
+    return { id: 'carbon', carbon: carbon, soft: false, ro: ro };
   }
 
   function names(list) {
@@ -292,7 +299,10 @@
       var what = names(bits) || 'more than one thing to treat';
       return 'The report points to ' + what + '. Whole Home is a sediment filter, a carbon tank and a softener at the main line, plus a reverse osmosis drinking water system at the kitchen sink. The price is $4,795.';
     }
-    return 'One Tank + RO is an activated carbon tank or a water softener, whichever your water test calls for, plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,495.';
+    if (choice.id === 'softener') {
+      return 'The report points to hard water. Softener + RO is a Fleck 5600SXT water softener, plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,295.';
+    }
+    return 'Carbon + RO is an activated carbon tank (Clack catalytic carbon, no drain needed), plus the reverse osmosis drinking water system at the kitchen sink. The price is $3,495.';
   }
 
   function profileLine(profile, utils) {
