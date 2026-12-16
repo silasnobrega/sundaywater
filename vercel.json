@@ -3,7 +3,13 @@
   "redirects": [
     { "source": "/start", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
     { "source": "/start/", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
-    { "source": "/start.html", "destination": "/?open=water-plan#water-plan", "statusCode": 301 }
+    { "source": "/start.html", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/book", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/book/", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/book.html", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/plan", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/plan/", "destination": "/?open=water-plan#water-plan", "statusCode": 301 },
+    { "source": "/plan.html", "destination": "/?open=water-plan#water-plan", "statusCode": 301 }
   ],
   "headers": [
     {
